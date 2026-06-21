@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Dil Atölyem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- Tema Değişkenleri --- */
+        :root {
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --accent: #6366f1;
+            --card-bg: rgba(255, 255, 255, 0.75);
+            --bg-base: #f4f7fe;
+            --grad-1: hsla(253, 100%, 88%, 0.7);
+            --grad-2: hsla(208, 100%, 88%, 0.7);
+            --grad-3: hsla(328, 100%, 88%, 0.5);
+            --border-color: rgba(255, 255, 255, 0.9);
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --radius: 24px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="dark"] {
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --accent: #818cf8;
+            --card-bg: rgba(30, 41, 59, 0.75);
+            --bg-base: #0f172a;
+            --grad-1: hsla(253, 50%, 20%, 0.6);
+            --grad-2: hsla(208, 50%, 20%, 0.6);
+            --grad-3: hsla(328, 50%, 20%, 0.4);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+        body {
+            background-color: var(--bg-base);
+            background-image: radial-gradient(at 0% 0%, var(--grad-1) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, var(--grad-2) 0px, transparent 50%),
+                              radial-gradient(at 100% 0%, var(--grad-3) 0px, transparent 50%);
+            background-attachment: fixed; color: var(--text-main);
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; overflow-x: hidden;
+        }
+
+        /* --- Üst Kontroller --- */
+        .top-left-controls { position: absolute; top: 30px; left: 30px; z-index: 100; }
+        .top-right-controls { position: absolute; top: 30px; right: 30px; display: flex; gap: 15px; align-items: center; z-index: 100; }
+
+        .streak-badge { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--border-color); padding: 8px 16px; border-radius: 50px; font-weight: 600; color: #f97316; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px var(--shadow-color); }
+        .streak-active { animation: pulse 2s infinite; }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 15px var(--shadow-color); display: flex; align-items: center; justify-content: center; }
+        .icon-btn:hover { transform: scale(1.05); }
+
+        /* --- Başlık --- */
+        #main-header { text-align: center; margin-bottom: 40px; transform: translateY(-40px); }
+        #main-header h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 5px; }
+        #main-header p { color: var(--text-muted); font-size: 1.2rem; font-weight: 500; }
+
+        /* --- Grid ve Kartlar --- */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; width: 100%; max-width: 1200px; }
+        .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 15px 35px var(--shadow-color); transition: 0.4s; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; padding: 50px 30px 40px 30px; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 25px 50px var(--shadow-color); }
+
+        .flag-banner { position: absolute; top: 0; left: 0; width: 100%; height: 20px; border-radius: var(--radius) var(--radius) 0 0; opacity: 0.95; }
+        .lang-fr .flag-banner { background: linear-gradient(to right, #002395 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ed2939 66.6%); }
+        .lang-de .flag-banner { background: linear-gradient(to right, #000000 33.3%, #dd0000 33.3%, #dd0000 66.6%, #ffce00 66.6%); }
+        .lang-es .flag-banner { background: linear-gradient(to right, #aa151b 33.3%, #f1bf00 33.3%, #f1bf00 66.6%, #aa151b 66.6%); }
+        .module-banner { position: absolute; top: 0; left: 0; width: 100%; height: 12px; background: linear-gradient(to right, var(--accent), #a1c4fd); border-radius: var(--radius) var(--radius) 0 0; }
+        .card-icon { font-size: 3.5rem; margin-bottom: 15px; background: rgba(255,255,255,0.2); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: all 0.4s ease; }
+        [data-theme="dark"] .card-icon { background: rgba(0,0,0,0.2); }
+        .card:hover .card-icon { transform: scale(1.15) rotate(5deg); }
+
+        /* --- Butonlar --- */
+        .btn-back { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 24px; border-radius: 50px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; margin-bottom: 30px; }
+        .btn-back:hover { background: var(--accent); color: #fff; }
+        .btn-primary { background: var(--accent); color: #fff; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; width: 100%; font-size: 1rem; }
+        .btn-primary:hover { opacity: 0.9; box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);}
+        
+        /* Özel Renkli Butonlar */
+        .btn-bad { border-color: #ef4444; color: #ef4444; background: transparent; }
+        .btn-bad:hover { background: #ef4444; color: #fff; }
+        .btn-all { border-color: var(--accent); color: var(--accent); background: transparent; }
+        .btn-all:hover { background: var(--accent); color: #fff; }
+
+        /* --- Çalışma Alanları (Workspace) --- */
+        .workspace { width: 100%; max-width: 900px; background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 25px 50px var(--shadow-color); padding: 60px; animation: slideUp 0.5s forwards; display: flex; flex-direction: column; align-items: center; }
+
+        /* --- Kelime Kartları Özel UI --- */
+        .vocab-header-controls { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .vocab-adder { display: flex; gap: 10px; width: 100%; max-width: 600px; margin-bottom: 30px; }
+        .vocab-adder input { flex: 1; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); outline: none; font-family: 'Poppins'; }
+        
+        .flashcard-container { width: 100%; max-width: 500px; height: 300px; perspective: 1000px; margin-bottom: 30px; cursor: pointer; }
+        .flashcard { width: 100%; height: 100%; position: relative; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .flashcard-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--card-bg); border: 2px solid var(--accent); border-radius: 20px; box-shadow: 0 10px 30px var(--shadow-color); padding: 20px; text-align: center; }
+        .flashcard-back { transform: rotateY(180deg); background: var(--accent); color: white; border-color: var(--accent); }
+        .word-text { font-size: 2.5rem; font-weight: 700; margin-bottom: 15px; }
+        .meaning-text { font-size: 1.8rem; font-weight: 500; }
+        .tts-btn { position: absolute; top: 15px; right: 15px; background: transparent; border: none; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+
+        .leitner-controls { display: flex; gap: 15px; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .leitner-controls.visible { opacity: 1; pointer-events: auto; }
+        .btn-hard { background: #ef4444; color: white; border: none; padding: 10px 30px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 1rem;}
+        .btn-good { background: #f59e0b; color: white; border: none; padding: 10px 30px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 1rem;}
+        .btn-easy { background: #10b981; color: white; border: none; padding: 10px 30px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 1rem;}
+
+        .words-list-area { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; margin-top: 20px;}
+        .word-item { background: var(--card-bg); border: 1px solid var(--border-color); padding: 15px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px var(--shadow-color); }
+
+        /* --- Giriş Ekranı --- */
+        .login-box { width: 100%; max-width: 400px; background: var(--card-bg); padding: 40px; border-radius: 24px; border: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; gap: 20px; box-shadow: 0 20px 40px var(--shadow-color); }
+        .login-avatar { font-size: 3rem; background: rgba(99, 102, 241, 0.1); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--accent); margin-bottom: -10px;}
+        .login-box input { width: 100%; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main); font-family: 'Poppins'; outline: none; transition: 0.3s;}
+        .login-box input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);}
+
+        /* --- Modül İçerik Tasarımları --- */
+        .module-content-box { width: 100%; max-width: 800px; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border-color); margin-bottom: 20px; text-align: left; box-shadow: 0 10px 20px var(--shadow-color);}
+        
+        .quiz-question { margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        .quiz-option { display: flex; align-items: center; width: 100%; text-align: left; background: var(--bg-base); border: 2px solid var(--border-color); padding: 15px 20px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; font-family: 'Poppins'; font-weight: 500; color: var(--text-main); transition: 0.2s;}
+        .quiz-option:hover { border-color: var(--accent); }
+        .quiz-option.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; font-weight: 700; }
+        .quiz-option.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
+        .translation-span { display: none; color: #7f8c8d; font-style: italic; font-size: 0.9em; margin-left: 10px; font-weight: normal; }
+        
+        .journal-textarea { width: 100%; height: 150px; padding: 20px; border-radius: 15px; border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main); font-family: 'Poppins'; resize: none; outline: none; margin-bottom: 15px;}
+        .journal-entries { width: 100%; margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
+        .journal-entry { background: var(--bg-base); padding: 20px; border-radius: 15px; border-left: 4px solid var(--accent); text-align: left;}
+        
+        .verb-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--bg-base); border-radius: 12px; overflow: hidden;}
+        .verb-table th, .verb-table td { padding: 15px; border: 1px solid var(--border-color); text-align: left; }
+        .verb-table th { background: var(--accent); color: white; }
+
+        .hidden { display: none !important; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="top-left-controls">
+        <button class="icon-btn" onclick="showProfile()" title="Hesabım">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+    </div>
+
+    <div class="top-right-controls">
+        <div class="streak-badge" id="streak-container" title="Aralıksız Çalışma Günün">🔥 <span id="streak-count">0</span> Gün</div>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
+    </div>
+
+    <div id="main-header">
+        <h1>Dil Atölyesi</h1>
+        <p>Lütfen öğrenmek istediğiniz dili seçin</p>
+    </div>
+
+    <div class="grid-container" id="view-languages">
+        <div class="card lang-fr" onclick="selectLanguage('Fransızca')">
+            <div class="flag-banner"></div><div class="card-icon">🗼</div>
+            <h3>Fransızca</h3>
+        </div>
+        <div class="card lang-de" onclick="selectLanguage('Almanca')">
+            <div class="flag-banner"></div><div class="card-icon">🏰</div>
+            <h3>Almanca</h3>
+        </div>
+        <div class="card lang-es" onclick="selectLanguage('İspanyolca')">
+            <div class="flag-banner"></div><div class="card-icon">💃</div>
+            <h3>İspanyolca</h3>
+        </div>
+    </div>
+
+    <div id="view-modules" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <div style="width: 100%; max-width: 1200px; display: flex; justify-content: flex-start;">
+            <button class="btn-back" onclick="showLanguages()">← Dillere Dön</button>
+        </div>
+        
+        <div class="grid-container">
+            <div class="card" onclick="startModule('flashcards')">
+                <div class="module-banner"></div><div class="card-icon">🗂️</div>
+                <h3>Kelime Kartları</h3>
+            </div>
+            <div class="card" onclick="startModule('quiz')">
+                <div class="module-banner"></div><div class="card-icon">📝</div>
+                <h3>Çoktan Seçmeli</h3>
+            </div>
+            <div class="card" onclick="startModule('reading')">
+                <div class="module-banner"></div><div class="card-icon">📖</div>
+                <h3>Okuma Pratikleri</h3>
+            </div>
+            <div class="card" onclick="startModule('grammar')">
+                <div class="module-banner"></div><div class="card-icon">📚</div>
+                <h3>Grammer</h3>
+            </div>
+            <div class="card" onclick="startModule('journal')">
+                <div class="module-banner"></div><div class="card-icon">✍️</div>
+                <h3>Mini Günlük</h3>
+            </div>
+            <div class="card" onclick="startModule('verbs')">
+                <div class="module-banner"></div><div class="card-icon">🔄</div>
+                <h3>Fiil Çekimleri</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-profile" class="hidden workspace">
+        <div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 20px;">
+            <button class="btn-back" onclick="closeProfile()">← Geri Dön</button>
+        </div>
+        
+        <div class="login-box">
+            <div class="login-avatar">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h3 style="font-size: 1.8rem; color: var(--text-main); margin-bottom: 5px;">Hesabına Giriş Yap</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Verilerini cihazlar arası eşitlemek için.</p>
+            
+            <input type="text" placeholder="E-posta veya Kullanıcı Adı">
+            <input type="password" placeholder="Şifre">
+            <button class="btn-primary" onclick="alert('Demo Sürüm: Cihazlar arası eşitleme için bir veritabanı (Backend) gereklidir. Verileriniz şu an sadece kullandığınız bu cihazda güvenle saklanmaktadır.')">Giriş Yap</button>
+            <button class="btn-primary" style="background: #ef4444; margin-top: 10px;" onclick="resetAllData()">Tüm Verileri Sıfırla</button>
+            
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 10px;">
+                Hesabın yok mu? <a href="#" style="color: var(--accent); font-weight: 600; text-decoration: none;">Kayıt Ol</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="view-flashcards" class="hidden workspace">
+        <div class="vocab-header-controls">
+            <button class="btn-back" onclick="showModules()" style="margin-bottom: 0;">← Modüllere Dön</button>
+            
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-back btn-bad" onclick="toggleViewList('bad')" style="margin-bottom: 0;">🚨 Zorlandıklarım</button>
+                <button class="btn-back btn-all" onclick="toggleViewList('all')" style="margin-bottom: 0;">📋 Tüm Kelimeler</button>
+            </div>
+        </div>
+        
+        <h2 id="flashcards-title" style="font-size: 2.2rem; margin-bottom: 30px; font-weight: 800;">Kelime Kartları</h2>
+
+        <div id="flashcards-main-area" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="vocab-adder">
+                <input type="text" id="new-word" placeholder="Yeni kelime yaz...">
+                <input type="text" id="new-meaning" placeholder="Anlamı nedir?">
+                <button class="btn-primary" style="width: auto;" onclick="addNewWord()">+ Ekle</button>
+            </div>
+
+            <div class="flashcard-container" onclick="flipCard()">
+                <div class="flashcard" id="active-flashcard">
+                    <div class="flashcard-face">
+                        <button class="tts-btn" onclick="event.stopPropagation(); playTTS()" title="Seslendir">🔊</button>
+                        <div class="word-text" id="fc-word">Yükleniyor...</div>
+                        <div style="font-size: 0.9rem; color: var(--text-muted);" id="fc-hint">(Çevirmek için karta tıkla)</div>
+                    </div>
+                    <div class="flashcard-face flashcard-back">
+                        <div class="meaning-text" id="fc-meaning">...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leitner-controls" id="leitner-btns">
+                <button class="btn-hard" onclick="handleLeitner(1)">Bilemedim</button>
+                <button class="btn-good" onclick="handleLeitner(2)">Zorlandım</button>
+                <button class="btn-easy" onclick="handleLeitner(3)">Öğrendim</button>
+            </div>
+        </div>
+
+        <div id="list-area" class="hidden words-list-area">
+            <h3 id="list-title" style="margin-bottom: 20px; text-align: center; color: var(--text-main);">Liste</h3>
+            <div id="list-container"></div>
+        </div>
+    </div>
+
+    <div id="view-generic" class="hidden workspace">
+        <div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 20px;">
+            <button class="btn-back" onclick="showModules()">← Modüllere Dön</button>
+        </div>
+        <h2 id="generic-title" style="font-size: 2.2rem; margin-bottom: 30px; font-weight: 800;">Modül Adı</h2>
+        <div id="generic-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            </div>
+    </div>
+
+    <script>
+        let currentLanguage = '';
+        let previousView = 'view-languages';
+
+        // --- STREAK VE TEMA KONTROLÜ ---
+        function checkStreak() {
+            const today = new Date().toDateString();
+            let lastVisit = localStorage.getItem('lastVisit');
+            let currentStreak = parseInt(localStorage.getItem('streak')) || 0;
+
+            if (lastVisit !== today) {
+                if (lastVisit === new Date(Date.now() - 86400000).toDateString()) currentStreak++;
+                else currentStreak = 1;
+                localStorage.setItem('lastVisit', today);
+                localStorage.setItem('streak', currentStreak);
+            }
+            document.getElementById('streak-count').innerText = currentStreak;
+            if(currentStreak > 1) document.getElementById('streak-container').classList.add('streak-active');
+        }
+
+        function toggleTheme() {
+            const root = document.documentElement;
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light');
+                document.getElementById('theme-btn').innerText = '🌙';
+            } else {
+                root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark');
+                document.getElementById('theme-btn').innerText = '☀️';
+            }
+        }
+        
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('theme-btn').innerText = '☀️';
+        }
+        checkStreak();
+
+        // --- VERİ SIFIRLAMA ---
+        function resetAllData() {
+            if(confirm("Tüm ilerlemen, günlüğün ve kelime kumbaran silinecek. Emin misin?")) {
+                localStorage.clear();
+                alert("Veriler sıfırlandı. Sayfa yeniden yükleniyor.");
+                location.reload();
+            }
+        }
+
+        // --- KELİME KUMBARASI VE AKILLI GÜNCELLEME (MERGE) SİSTEMİ ---
+        let vocabBank = [];
+        let currentCardIndex = -1;
+        let isDeckFinished = false;
+
+        const defaultVocab = {
+            'Fransızca': [
+                { word: 'l\'engagement (m.)', meaning: 'bağlılık, taahhüt, sorumluluk üstlenme', nextReview: 0, mistakes: 0 },
+                { word: 'pouffer', meaning: 'kıkırdamak, kendi kendine gülmek', nextReview: 0, mistakes: 0 },
+                { word: 'sceller l\'amitié', meaning: 'dostluğu mühürlemek, pekiştirmek', nextReview: 0, mistakes: 0 },
+                { word: 'le tabou', meaning: 'tabu', nextReview: 0, mistakes: 0 },
+                { word: 'avertir d\'un retard', meaning: 'gecikmeyi bildirmek, haber vermek', nextReview: 0, mistakes: 0 },
+                { word: 'les bonnes manières (f.)', meaning: 'görgü kuralları, iyi davranışlar', nextReview: 0, mistakes: 0 },
+                { word: 'bafouer / respecter', meaning: 'çiğnemek, hiçe saymak / saygı duymak', nextReview: 0, mistakes: 0 },
+                { word: 'céder sa place / refuser de donner sa place', meaning: 'yerini vermek / yer vermeyi reddetmek', nextReview: 0, mistakes: 0 },
+                { word: 'diverger', meaning: 'farklılaşmak, fikir ayrılığına düşmek', nextReview: 0, mistakes: 0 },
+                { word: 'l\'interlocuteur, l\'interlocutrice', meaning: 'muhatap, konuşulan kişi', nextReview: 0, mistakes: 0 },
+                { word: 'enseigner', meaning: 'öğretmek', nextReview: 0, mistakes: 0 },
+                { word: 'éduquer', meaning: 'eğitmek, yetiştirmek', nextReview: 0, mistakes: 0 },
+                { word: 'détruire', meaning: 'yok etmek, yıkmak, tahrip etmek', nextReview: 0, mistakes: 0 },
+                { word: 'chaleureux, chaleureuse', meaning: 'sıcak, samimi, içten', nextReview: 0, mistakes: 0 },
+                { word: 'soulager', meaning: 'rahatlatmak, yükünü hafifletmek', nextReview: 0, mistakes: 0 },
+                { word: 'les applaudissements (m.)', meaning: 'alkışlar', nextReview: 0, mistakes: 0 },
+                { word: 'la compagnie', meaning: 'kumpanya, topluluk, tiyatro grubu', nextReview: 0, mistakes: 0 },
+                { word: 'l\'éclairage (m.)', meaning: 'ışıklandırma, aydınlatma', nextReview: 0, mistakes: 0 },
+                { word: 'les sifflets (m.)', meaning: 'yuhalamalar, ıslıklar', nextReview: 0, mistakes: 0 },
+                { word: 'le chapiteau', meaning: 'sirk çadırı', nextReview: 0, mistakes: 0 },
+                { word: 'en piste', meaning: 'piste, sahneye çıkmaya hazır', nextReview: 0, mistakes: 0 },
+                { word: 'le tube', meaning: 'hit şarkı, çok popüler parça', nextReview: 0, mistakes: 0 },
+                { word: 'la bande-annonce', meaning: 'fragman, tanıtım videosu', nextReview: 0, mistakes: 0 },
+                { word: 'se dérouler', meaning: 'geçmek, gerçekleşmek (olaylar için)', nextReview: 0, mistakes: 0 },
+                { word: 'traiter de', meaning: 'ele almak, konusunu işlemek', nextReview: 0, mistakes: 0 },
+                { word: 'l\'hommage (m.)', meaning: 'saygı duruşu, anma', nextReview: 0, mistakes: 0 },
+                { word: 'étincelant(e)', meaning: 'parıldayan, göz alıcı', nextReview: 0, mistakes: 0 },
+                { word: 'féérique', meaning: 'masalsı, peri masalı gibi', nextReview: 0, mistakes: 0 },
+                { word: 'rester interdit(e) / muet(te) / pétrifié(e)', meaning: 'nutku tutulmak, kalakalmak', nextReview: 0, mistakes: 0 },
+                { word: 'saisissant(e)', meaning: 'çarpıcı, yakalayıcı, etkileyici', nextReview: 0, mistakes: 0 },
+                { word: 'surprenant(e)', meaning: 'şaşırtıcı, beklenmedik', nextReview: 0, mistakes: 0 },
+                { word: 'un emprunt', meaning: 'ödünç kelime', nextReview: 0, mistakes: 0 },
+                { word: 'un faux ami', meaning: 'yalancı eş değer', nextReview: 0, mistakes: 0 },
+                { word: 'avoir deux bouches', meaning: 'iki yüzlü olmak, yalan söylemek', nextReview: 0, mistakes: 0 },
+                { word: 'le clavardage', meaning: 'internette yazışma, chat yapma', nextReview: 0, mistakes: 0 },
+                { word: 'le magasinage', meaning: 'alışverişe çıkma', nextReview: 0, mistakes: 0 },
+                { word: 'refaire son cercle d\'amis', meaning: 'arkadaş çevresini yeniden oluşturmak', nextReview: 0, mistakes: 0 },
+                { word: 'les haricots (m.)', meaning: 'fasulyeler', nextReview: 0, mistakes: 0 },
+                { word: 'le chantier naval', meaning: 'tersane', nextReview: 0, mistakes: 0 },
+                { word: 'l\'agglomération (f.)', meaning: 'şehir merkezi ve çevre yerleşimleri', nextReview: 0, mistakes: 0 },
+                { word: 'la disposition', meaning: 'düzen, yerleşim planı', nextReview: 0, mistakes: 0 },
+                { word: 'la foule / le monde', meaning: 'kalabalık = insan yığını', nextReview: 0, mistakes: 0 },
+                { word: 'le tapage', meaning: 'gürültü patırtı, şamata', nextReview: 0, mistakes: 0 },
+                { word: 'la station-service', meaning: 'akaryakıt, benzin istasyonu', nextReview: 0, mistakes: 0 },
+                { word: 'arrêter son choix', meaning: 'kararını kesinleştirmek', nextReview: 0, mistakes: 0 },
+                { word: 'établir l\'itinéraire', meaning: 'güzergahı, rotayı belirlemek', nextReview: 0, mistakes: 0 },
+                { word: 'la manière de se comporter', meaning: 'davranış biçimi, tarzı', nextReview: 0, mistakes: 0 },
+                { word: 'Roulez jeunesse !', meaning: 'Hadi gençler yola! Rastgele!', nextReview: 0, mistakes: 0 },
+                { word: 'le décollage de fusée', meaning: 'roket fırlatılması, kalkışı', nextReview: 0, mistakes: 0 },
+                { word: 'flâner', meaning: 'aylak aylak gezinmek', nextReview: 0, mistakes: 0 },
+                { word: 'à deux pas (de)', meaning: 'iki adım ötesinde', nextReview: 0, mistakes: 0 },
+                { word: 'à notre porte', meaning: 'kapımızın eşiğinde', nextReview: 0, mistakes: 0 },
+                { word: 'passer à travers', meaning: 'içinden geçmek', nextReview: 0, mistakes: 0 },
+                { word: 'commander', meaning: 'sipariş vermek', nextReview: 0, mistakes: 0 },
+                { word: 'le concurrent, la concurrente', meaning: 'rakip', nextReview: 0, mistakes: 0 },
+                { word: 'le vagabondage mental', meaning: 'zihinsel serbestlik, hayallere dalma', nextReview: 0, mistakes: 0 },
+                { word: 'tirer une carte', meaning: 'kart çekmek', nextReview: 0, mistakes: 0 },
+                { word: 'évoluer', meaning: 'evrim geçirmek, gelişmek', nextReview: 0, mistakes: 0 },
+                { word: 'tricher', meaning: 'hile yapmak', nextReview: 0, mistakes: 0 },
+                { word: 'se réconcilier avec ses origines', meaning: 'kökenleriyle barışmak', nextReview: 0, mistakes: 0 },
+                { word: 'captivant(e)', meaning: 'sürükleyici, ilgi çekici', nextReview: 0, mistakes: 0 },
+                { word: 'la ségrégation', meaning: 'ayrım (ırksal vb.), bölücülük', nextReview: 0, mistakes: 0 },
+                { word: 'amer, amère', meaning: 'acılaşmış, küskün', nextReview: 0, mistakes: 0 },
+                { word: 'l\'émancipation (f.)', meaning: 'özgürleşme, bağımsızlık', nextReview: 0, mistakes: 0 },
+                { word: 'l\'adolescence', meaning: 'Ergenlik', nextReview: 0, mistakes: 0 },
+                { word: 'l\'enfance', meaning: 'Çocukluk', nextReview: 0, mistakes: 0 },
+                { word: 'la génération', meaning: 'Nesil / Kuşak', nextReview: 0, mistakes: 0 },
+                { word: 'grandir', meaning: 'Büyümek', nextReview: 0, mistakes: 0 },
+                { word: 'naître', meaning: 'Doğmak', nextReview: 0, mistakes: 0 },
+                { word: 'l\'âme sœur', meaning: 'Ruh ikizi', nextReview: 0, mistakes: 0 },
+                { word: 'le divorce', meaning: 'Boşanma', nextReview: 0, mistakes: 0 },
+                { word: 'se marier', meaning: 'Evlenmek', nextReview: 0, mistakes: 0 },
+                { word: 'la passion', meaning: 'Tutku', nextReview: 0, mistakes: 0 },
+                { word: 'jaloux, jalouse', meaning: 'Kıskanç', nextReview: 0, mistakes: 0 },
+                { word: 'le chagrin', meaning: 'Keder / Üzüntü', nextReview: 0, mistakes: 0 },
+                { word: 'la joie', meaning: 'Sevinç / Neşe', nextReview: 0, mistakes: 0 },
+                { word: 'l\'espoir', meaning: 'Umut', nextReview: 0, mistakes: 0 },
+                { word: 'l\'environnement', meaning: 'Çevre', nextReview: 0, mistakes: 0 },
+                { word: 'protéger', meaning: 'Korumak', nextReview: 0, mistakes: 0 },
+                { word: 'l\'alimentation', meaning: 'Gıda / Beslenme', nextReview: 0, mistakes: 0 },
+                { word: 'le covoiturage', meaning: 'Araç paylaşımı', nextReview: 0, mistakes: 0 },
+                { word: 'l\'automobile', meaning: 'Otomotiv / Araba sektörü', nextReview: 0, mistakes: 0 },
+                { word: 'le neveu', meaning: 'Erkek yeğen', nextReview: 0, mistakes: 0 },
+                { word: 'le multimédia', meaning: 'Multimedya', nextReview: 0, mistakes: 0 },
+                { word: 'Cependant', meaning: 'Ancak, yine de', nextReview: 0, mistakes: 0 }, 
+                { word: 'Pourtant', meaning: 'Buna rağmen', nextReview: 0, mistakes: 0 },
+                { word: 'Aujourd\'hui', meaning: 'Bugün', nextReview: 0, mistakes: 0 }, 
+                { word: 'Hier', meaning: 'Dün', nextReview: 0, mistakes: 0 },
+                { word: 'Demain', meaning: 'Yarın', nextReview: 0, mistakes: 0 }, 
+                { word: 'Parce que', meaning: 'Çünkü', nextReview: 0, mistakes: 0 },
+                { word: 'Donc', meaning: 'Dolayısıyla', nextReview: 0, mistakes: 0 }, 
+                { word: 'Souvent', meaning: 'Sık sık', nextReview: 0, mistakes: 0 },
+                { word: 'Parfois', meaning: 'Bazen', nextReview: 0, mistakes: 0 }, 
+                { word: 'Toujours', meaning: 'Her zaman', nextReview: 0, mistakes: 0 },
+                { word: 'Bien que', meaning: '...-e rağmen', nextReview: 0, mistakes: 0 },
+                { word: 'Ici', meaning: 'Burada', nextReview: 0, mistakes: 0 }, 
+                { word: 'Là-bas', meaning: 'Orada', nextReview: 0, mistakes: 0 }
+            ],
+            'Almanca': [
+                { word: 'Hallo', meaning: 'Merhaba', nextReview: 0, mistakes: 0 }, { word: 'Danke', meaning: 'Teşekkürler', nextReview: 0, mistakes: 0 },
+                { word: 'Haus', meaning: 'Ev', nextReview: 0, mistakes: 0 }, { word: 'Auto', meaning: 'Araba', nextReview: 0, mistakes: 0 },
+                { word: 'Katze', meaning: 'Kedi', nextReview: 0, mistakes: 0 }, { word: 'Hund', meaning: 'Köpek', nextReview: 0, mistakes: 0 },
+                { word: 'Buch', meaning: 'Kitap', nextReview: 0, mistakes: 0 }, { word: 'Wasser', meaning: 'Su', nextReview: 0, mistakes: 0 },
+                { word: 'Brot', meaning: 'Ekmek', nextReview: 0, mistakes: 0 }, { word: 'Wein', meaning: 'Şarap', nextReview: 0, mistakes: 0 },
+                { word: 'Liebe', meaning: 'Aşk', nextReview: 0, mistakes: 0 }, { word: 'Zeit', meaning: 'Zaman', nextReview: 0, mistakes: 0 },
+                { word: 'Tag', meaning: 'Gün', nextReview: 0, mistakes: 0 }, { word: 'Nacht', meaning: 'Gece', nextReview: 0, mistakes: 0 },
+                { word: 'Mädchen', meaning: 'Kız', nextReview: 0, mistakes: 0 }, { word: 'Junge', meaning: 'Erkek çocuk', nextReview: 0, mistakes: 0 }
+            ],
+            'İspanyolca': [
+                { word: 'Hola', meaning: 'Merhaba', nextReview: 0, mistakes: 0 }, { word: 'Gracias', meaning: 'Teşekkürler', nextReview: 0, mistakes: 0 },
+                { word: 'Casa', meaning: 'Ev', nextReview: 0, mistakes: 0 }, { word: 'Coche', meaning: 'Araba', nextReview: 0, mistakes: 0 },
+                { word: 'Gato', meaning: 'Kedi', nextReview: 0, mistakes: 0 }, { word: 'Perro', meaning: 'Köpek', nextReview: 0, mistakes: 0 },
+                { word: 'Libro', meaning: 'Kitap', nextReview: 0, mistakes: 0 }, { word: 'Agua', meaning: 'Su', nextReview: 0, mistakes: 0 },
+                { word: 'Pan', meaning: 'Ekmek', nextReview: 0, mistakes: 0 }, { word: 'Vino', meaning: 'Şarap', nextReview: 0, mistakes: 0 },
+                { word: 'Amor', meaning: 'Aşk', nextReview: 0, mistakes: 0 }, { word: 'Tiempo', meaning: 'Zaman', nextReview: 0, mistakes: 0 },
+                { word: 'Día', meaning: 'Gün', nextReview: 0, mistakes: 0 }, { word: 'Noche', meaning: 'Gece', nextReview: 0, mistakes: 0 },
+                { word: 'Niña', meaning: 'Kız', nextReview: 0, mistakes: 0 }, { word: 'Niño', meaning: 'Erkek çocuk', nextReview: 0, mistakes: 0 }
+            ]
+        };
+
+        function loadVocabulary() {
+            const stored = localStorage.getItem(`vocab_${currentLanguage}`);
+            if (stored) {
+                vocabBank = JSON.parse(stored);
+                // AKILLI GÜNCELLEME SİSTEMİ: Eski hafızada olmayan yeni kelimeleri bul ve listeye ekle
+                const defaultList = defaultVocab[currentLanguage];
+                let isUpdated = false;
+                defaultList.forEach(defWord => {
+                    const exists = vocabBank.find(v => v.word === defWord.word);
+                    if (!exists) {
+                        vocabBank.push(defWord);
+                        isUpdated = true;
+                    }
+                });
+                if (isUpdated) saveVocabulary(); // Yeni kelime eklendiyse hafızayı kaydet
+            } else {
+                vocabBank = [...defaultVocab[currentLanguage]];
+                saveVocabulary();
+            }
+        }
+
+        function saveVocabulary() {
+            localStorage.setItem(`vocab_${currentLanguage}`, JSON.stringify(vocabBank));
+        }
+
+        function addNewWord() {
+            const w = document.getElementById('new-word').value.trim();
+            const m = document.getElementById('new-meaning').value.trim();
+            if (w && m) {
+                vocabBank.push({ word: w, meaning: m, nextReview: 0, mistakes: 0 });
+                document.getElementById('new-word').value = '';
+                document.getElementById('new-meaning').value = '';
+                saveVocabulary();
+                if(currentCardIndex === -1) showNextCard();
+            }
+        }
+
+        function showNextCard() {
+            const now = Date.now();
+            let dueCards = vocabBank.filter(c => c.nextReview <= now);
+            
+            document.getElementById('active-flashcard').classList.remove('flipped');
+            document.getElementById('leitner-btns').classList.remove('visible');
+
+            if (dueCards.length > 0) {
+                isDeckFinished = false;
+                const randomCard = dueCards[Math.floor(Math.random() * dueCards.length)];
+                currentCardIndex = vocabBank.indexOf(randomCard);
+                document.getElementById('fc-word').innerText = randomCard.word;
+                document.getElementById('fc-meaning').innerText = randomCard.meaning;
+                document.getElementById('fc-hint').innerText = "(Çevirmek için karta tıkla)";
+            } else {
+                isDeckFinished = true;
+                currentCardIndex = -1;
+                document.getElementById('fc-word').innerText = "Tüm tekrarlar bitti!";
+                document.getElementById('fc-meaning').innerText = "Desteyi sıfırlayıp başa döndün.";
+                document.getElementById('fc-hint').innerText = "(Başa sarmak için tıkla)";
+            }
+        }
+
+        function flipCard() {
+            if (isDeckFinished) {
+                vocabBank.forEach(card => card.nextReview = 0);
+                saveVocabulary();
+                showNextCard();
+                return;
+            }
+
+            if (currentCardIndex === -1) return;
+            const card = document.getElementById('active-flashcard');
+            card.classList.toggle('flipped');
+            if (card.classList.contains('flipped')) {
+                document.getElementById('leitner-btns').classList.add('visible');
+            } else {
+                document.getElementById('leitner-btns').classList.remove('visible');
+            }
+        }
+
+        function handleLeitner(level) {
+            event.stopPropagation();
+            if (currentCardIndex === -1) return;
+            
+            const now = Date.now();
+            let card = vocabBank[currentCardIndex];
+
+            if (level === 1) { card.nextReview = now + (1 * 60 * 1000); card.mistakes = (card.mistakes || 0) + 1; }
+            if (level === 2) { card.nextReview = now + (10 * 60 * 1000); }
+            if (level === 3) { card.nextReview = now + (24 * 60 * 60 * 1000); card.mistakes = 0; }
+
+            saveVocabulary();
+            setTimeout(() => { showNextCard(); }, 300);
+        }
+
+        function playTTS() {
+            if (currentCardIndex === -1) return;
+            const utterance = new SpeechSynthesisUtterance(vocabBank[currentCardIndex].word);
+            utterance.lang = currentLanguage === 'Fransızca' ? 'fr-FR' : (currentLanguage === 'Almanca' ? 'de-DE' : 'es-ES');
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleViewList(type) {
+            const mainArea = document.getElementById('flashcards-main-area');
+            const listArea = document.getElementById('list-area');
+            
+            if (listArea.classList.contains('hidden') || listArea.getAttribute('data-type') !== type) {
+                mainArea.classList.add('hidden');
+                listArea.classList.remove('hidden');
+                listArea.setAttribute('data-type', type);
+                renderList(type);
+            } else {
+                listArea.classList.add('hidden');
+                mainArea.classList.remove('hidden');
+                showNextCard();
+            }
+        }
+
+        function renderList(type) {
+            const container = document.getElementById('list-container');
+            const title = document.getElementById('list-title');
+            let items = [];
+
+            if (type === 'bad') {
+                title.innerText = "🚨 Zorlandığın Kelimeler";
+                items = vocabBank.filter(c => c.mistakes > 0);
+            } else {
+                title.innerText = `📋 Tüm Kelimeler (${vocabBank.length})`;
+                items = vocabBank;
+            }
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color: var(--text-muted); margin-top:20px;">Bu liste şu an boş.</p>';
+                return;
+            }
+            
+            container.innerHTML = items.map(c => `
+                <div class="word-item">
+                    <strong style="color: ${type === 'bad' ? '#ef4444' : 'var(--text-main)'}; font-size: 1.1rem;">${c.word}</strong>
+                    <span style="color: var(--text-muted);">${c.meaning}</span>
+                </div>
+            `).join('');
+        }
+
+        // --- MİNİ GÜNLÜK ---
+        function saveJournalEntry() {
+            const text = document.getElementById('journal-input').value.trim();
+            if(!text) return;
+
+            const date = new Date().toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+            const entry = { date: date, text: text };
+            
+            let journals = JSON.parse(localStorage.getItem(`journal_${currentLanguage}`)) || [];
+            journals.unshift(entry); 
+            localStorage.setItem(`journal_${currentLanguage}`, JSON.stringify(journals));
+            
+            document.getElementById('journal-input').value = '';
+            renderJournals();
+        }
+
+        function renderJournals() {
+            const container = document.getElementById('journal-list');
+            if(!container) return;
+            
+            let journals = JSON.parse(localStorage.getItem(`journal_${currentLanguage}`)) || [];
+            if(journals.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Henüz kayıt yok.</p>';
+                return;
+            }
+
+            container.innerHTML = journals.map(j => `
+                <div class="journal-entry">
+                    <div style="font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 5px;">📅 ${j.date}</div>
+                    <div style="color: var(--text-main);">${j.text}</div>
+                </div>
+            `).join('');
+        }
+
+        // --- DİNAMİK QUIZ (SINAV) SİSTEMİ ---
+        const rawQuizDataFr = `l'alimentation|Gıda / Beslenme|Pour rester en bonne santé, il est important d'avoir une bonne _____.
+le multimédia|Multimedya|Internet et la télévision font partie du domaine du _____.
+l'automobile|Otomotiv / Araba sektörü|Les voitures électriques sont l'avenir de _____.
+la téléphonie|Telekomünikasyon / Telefon sektörü|La _____ est devenue un secteur clé grâce aux smartphones.
+l'habillement|Giyim / Tekstil|L'industrie de _____ pollue beaucoup avec la "fast fashion".
+le transport|Ulaşım / Taşımacılık|Pour réduire la pollution, il faut utiliser les transports en commun pour le _____.
+le mobilier|Mobilya|J'ai acheté ce canapé d'occasion, il fait partie du _____ de la maison.
+acheter d'occasion|İkinci el satın almak|Pour économiser, je préfère _____ mes vêtements.
+la consommation raisonnée|Bilinçli tüketim|Pour protéger l'environnement, je privilégie _____.
+le modèle circulaire|Döngüsel model|Le recyclage est la base du _____.
+le produit d'occasion|İkinci el ürün|Un _____ coûte souvent moins cher qu'un produit neuf.
+le produit reconditionné|Yenilenmiş ürün|J'ai acheté un smartphone _____ sur internet.
+prolonger la durée de vie|Kullanım ömrünü uzatmak|Réparer son ordinateur permet de _____.
+redonner vie à un objet|Bir nesneye yeniden hayat vermek|Il a réussi à _____ cassé en le peignant.
+réutiliser|Yeniden kullanmak|Au lieu de jeter, nous devons _____ nos emballages.
+revendre|Tekrar satmak|Je vais _____ mon ancien vélo sur internet.
+la seconde main|İkinci el|Le marché de _____ permet d'acheter des vêtements moins chers.`;
+
+        function generateQuizHtml() {
+            const lines = rawQuizDataFr.split('\n');
+            const quizData = [];
+            
+            lines.forEach(line => {
+                if(line.trim() !== '') {
+                    const parts = line.split('|');
+                    if(parts.length >= 3) {
+                        quizData.push({
+                            word: parts[0].trim(),
+                            translation: parts[1].trim(),
+                            sentence: parts[2].trim()
+                        });
+                    }
+                }
+            });
+
+            quizData.sort(() => Math.random() - 0.5);
+            let selectedQuestions = quizData.slice(0, 10);
+            let finalHtml = `<div class="module-content-box">`;
+
+            selectedQuestions.forEach((item, index) => {
+                let distractors = [];
+                while(distractors.length < 3) {
+                    let randItem = quizData[Math.floor(Math.random() * quizData.length)];
+                    if(randItem.word !== item.word && !distractors.find(d => d.word === randItem.word)) {
+                        distractors.push(randItem);
+                    }
+                }
+                
+                let options = [item, ...distractors];
+                options.sort(() => Math.random() - 0.5);
+                
+                let ansIndex = options.findIndex(opt => opt.word === item.word);
+                
+                finalHtml += `
+                    <div class="quiz-question">
+                        <h3 style="margin-bottom: 15px; color: var(--accent);">Soru ${index + 1}</h3>
+                        <p style="font-size: 1.1rem; margin-bottom: 20px;">${item.sentence}</p>`;
+                
+                options.forEach((opt, optIndex) => {
+                    let isCorrect = (optIndex === ansIndex);
+                    finalHtml += `
+                        <label class="quiz-option" data-correct="${isCorrect}" onclick="checkAnswer(this, ${isCorrect})">
+                            <input type="radio" style="display:none;">
+                            ${opt.word} <span class="translation-span"> - ${opt.translation}</span>
+                        </label>`;
+                });
+                finalHtml += `</div>`;
+            });
+            finalHtml += `</div>`;
+            return finalHtml;
+        }
+
+        function checkAnswer(btn, isCorrect) {
+            const parent = btn.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-option');
+            if (parent.getAttribute('data-answered') === 'true') return;
+            parent.setAttribute('data-answered', 'true');
+
+            if(isCorrect) {
+                btn.classList.add('correct');
+                btn.innerHTML += " ✅ Doğru!";
+            } else {
+                btn.classList.add('wrong');
+                btn.innerHTML += " ❌ Yanlış";
+                buttons.forEach(b => {
+                    if(b.getAttribute('data-correct') === 'true') {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+            
+            buttons.forEach(b => {
+                const transSpan = b.querySelector('.translation-span');
+                if(transSpan) transSpan.style.display = 'inline';
+            });
+        }
+
+        // --- ZENGİNLEŞTİRİLMİŞ MODÜL İÇERİKLERİ ---
+        const moduleData = {
+            'Fransızca': {
+                reading: `
+                    <div class="module-content-box">
+                        <h3 style="margin-bottom: 20px; color: var(--accent); font-size: 1.8rem; text-align: center;">LE CHAMPİON DE CANARD</h3>
+                        <p style="line-height: 1.8; color: var(--text-main); font-size: 1rem; margin-bottom: 20px;">
+                            Il a vécu des milliers de canards autour d’un lac. Ces canards organisé différents concours et compétitions en douceur et ils attribués ceux qui sont venus en premier. Gadro a remporté toutes les compétitions qui ont été organisées ces dernières années. Il venait d’abord toutes les compétitions comme la natation, plongée, marche magnifiquement etc il ya de nombreuses années, alors que ses amis jouaient autour; Gadro formation était seul et a été très ambitieux d’être le champion un jour. Il n’a pas assisté à l’une des compétitions sans être sûr de lui-même et il est venu en premier dans tous les jeux qui il a assisté.<br><br>
+                            Récemment, Gadro commencé à dire ses amis qu’il avait l’intention de migrer quelque part loin. En fait, il n’était pas heureux. C’était une petite place et il estime que le monde est si grand. Son objectif était d’être célèbre dans le monde entier. Etre célèbre à cet endroit n’était pas assez pour lui. Il voulait être un monde célèbre canard.
+                        </p>
+                        <h3 style="margin-top: 40px; margin-bottom: 20px; color: var(--accent); font-size: 1.8rem; text-align: center;">ŞAMPİYON ÖRDEK</h3>
+                        <p style="line-height: 1.8; color: var(--text-main); font-size: 1rem;">
+                            Bir gölün çevresinde binlerce ördek yaşıyordu. Bu ördekler çeşitli yarışmalar düzenlerler, centilmence mücadele ederler ve birinci gelenleri ödüllendirirlerdi. Son birkaç yıldır yapılan yarışmalarda birinciliği Gadro kazanıyordu. Yüzme yarışı olsun, dalma olsun, güzel yürüme yarışması olsun Gadro hep önde, hep birinciydi. Gadro, arkadaşları oyun oynarken tek başına antrenman yapmış, hırsla kendini büyük bir şampiyon olacağım diyerek yetiştirmişti. Birinci olamamak diye bir şeyi düşünemezdi. Zaten her şeyden emin olmadan yarışmalara katılmamış ve girdiği ilk yarışmadan zaferle çıkmıştı.<br><br>
+                            Gadro, son günlerde arkadaşlarına yakında buralardan gideceğini söylemeye başladı. Zaten burada sıkışıp kalmıştı. Dünya bu kadar küçük değildi. Çekip gitmeli dünyaya Gadro’yu tanıtmalıydı.
+                        </p>
+                    </div>`,
+                grammar: `
+                    <div class="module-content-box">
+                        <h3 style="margin-bottom: 20px; color: var(--accent); font-size: 1.8rem;">Le Subjonctif Présent (Dilek ve İstek Kipi)</h3>
+                        <p style="line-height: 1.8; font-size: 1rem;">Subjonctif, Fransızcanın duygu, öznellik ve belirsizlik dünyasıdır. Subjonctif kullanımını zorunlu kılan temel durumlar şunlardır:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8; margin-bottom: 30px;">
+                            <li><strong>Zorunluluk (L'Obligation):</strong> Il faut que tu finisses ce rapport.</li>
+                            <li><strong>İstek (La Volonté):</strong> Je veux que tu viennes.</li>
+                            <li><strong>Duygu (L'Émotion):</strong> Je suis ravi que vous soyez là.</li>
+                            <li><strong>Şüphe (Le Doute):</strong> Je doute qu'il soit malade.</li>
+                        </ul>
+                        
+                        <h3 style="margin-bottom: 20px; color: var(--accent); font-size: 1.8rem;">Zaman Edatları (Les Prépositions de Temps)</h3>
+                        <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                            <li><strong>DEPUIS (-den beri):</strong> Eylem geçmişte başlamış ve hala devam etmektedir. (Örn: J'habite à Paris depuis 2018).</li>
+                            <li><strong>PENDANT (Boyunca):</strong> Eylem geçmişte başlamış, belli bir süre devam etmiş ve tamamen bitmiştir. (Örn: Il a vécu en Italie pendant cinq ans).</li>
+                            <li><strong>DANS (Sonra):</strong> Gelecekte bir noktaya işaret eder. (Örn: Le train va partir dans quinze minutes).</li>
+                        </ul>
+                    </div>`,
+                journal: `
+                    <div class="module-content-box">
+                        <textarea id="journal-input" class="journal-textarea" placeholder="Aujourd'hui, j'ai... (Bugün ben...)"></textarea>
+                        <div style="text-align: right;">
+                            <button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Günlüğü Kaydet</button>
+                        </div>
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3>
+                        <div id="journal-list" class="journal-entries"></div>
+                    </div>`,
+                verbs: `
+                    <div class="module-content-box">
+                        <h3 style="margin-bottom: 10px; color: var(--accent);">Être (Olmak) Fiili - Subjonctif Présent Çekimi</h3>
+                        <p style="margin-bottom: 15px;">Düzensiz bir köke sahiptir, ezberlenmesi şarttır.</p>
+                        <table class="verb-table">
+                            <tr><th>Şahıs</th><th>Çekim</th></tr>
+                            <tr><td>que je</td><td>sois</td></tr>
+                            <tr><td>que tu</td><td>sois</td></tr>
+                            <tr><td>qu'il/elle</td><td>soit</td></tr>
+                            <tr><td>que nous</td><td>soyons</td></tr>
+                            <tr><td>que vous</td><td>soyez</td></tr>
+                            <tr><td>qu'ils/elles</td><td>soient</td></tr>
+                        </table>
+                    </div>`
+            },
+            'Almanca': {
+                quiz: `<div class="module-content-box"><p>Almanca test modülü hazırlanıyor...</p></div>`,
+                reading: `<div class="module-content-box"><p>Almanca okuma metinleri hazırlanıyor...</p></div>`,
+                grammar: `<div class="module-content-box"><p>Almanca gramer notları hazırlanıyor...</p></div>`,
+                journal: `
+                    <div class="module-content-box">
+                        <textarea id="journal-input" class="journal-textarea" placeholder="Heute habe ich... (Bugün ben...)"></textarea>
+                        <div style="text-align: right;"><button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Günlüğü Kaydet</button></div>
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3>
+                        <div id="journal-list" class="journal-entries"></div>
+                    </div>`,
+                verbs: `<div class="module-content-box"><p>Almanca fiil tabloları hazırlanıyor...</p></div>`
+            },
+            'İspanyolca': {
+                quiz: `<div class="module-content-box"><p>İspanyolca test modülü hazırlanıyor...</p></div>`,
+                reading: `<div class="module-content-box"><p>İspanyolca okuma metinleri hazırlanıyor...</p></div>`,
+                grammar: `<div class="module-content-box"><p>İspanyolca gramer notları hazırlanıyor...</p></div>`,
+                journal: `
+                    <div class="module-content-box">
+                        <textarea id="journal-input" class="journal-textarea" placeholder="Hoy he... (Bugün ben...)"></textarea>
+                        <div style="text-align: right;"><button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Günlüğü Kaydet</button></div>
+                        <h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3>
+                        <div id="journal-list" class="journal-entries"></div>
+                    </div>`,
+                verbs: `<div class="module-content-box"><p>İspanyolca fiil tabloları hazırlanıyor...</p></div>`
+            }
+        };
+
+        // --- EKRAN GEÇİŞLERİ ---
+        function hideAllViews() {
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('view-languages').classList.add('hidden');
+            document.getElementById('view-modules').classList.add('hidden');
+            document.getElementById('view-flashcards').classList.add('hidden');
+            document.getElementById('view-profile').classList.add('hidden');
+            document.getElementById('view-generic').classList.add('hidden');
+        }
+
+        function showProfile() {
+            if(!document.getElementById('view-languages').classList.contains('hidden')) previousView = 'view-languages';
+            else if(!document.getElementById('view-modules').classList.contains('hidden')) previousView = 'view-modules';
+            
+            hideAllViews();
+            document.getElementById('view-profile').classList.remove('hidden');
+        }
+
+        function closeProfile() {
+            hideAllViews();
+            if(previousView === 'view-languages') {
+                document.getElementById('view-languages').classList.remove('hidden');
+                document.getElementById('main-header').classList.remove('hidden');
+            } else {
+                document.getElementById('view-modules').classList.remove('hidden');
+            }
+        }
+
+        function selectLanguage(lang) {
+            currentLanguage = lang;
+            loadVocabulary();
+            
+            hideAllViews();
+            document.getElementById('view-modules').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showLanguages() {
+            hideAllViews();
+            document.getElementById('view-languages').classList.remove('hidden');
+            document.getElementById('main-header').classList.remove('hidden');
+        }
+
+        function showModules() {
+            hideAllViews();
+            document.getElementById('view-modules').classList.remove('hidden');
+            document.getElementById('list-area').classList.add('hidden');
+            document.getElementById('flashcards-main-area').classList.remove('hidden');
+        }
+
+        function startModule(moduleId) {
+            hideAllViews();
+            
+            if(moduleId === 'flashcards') {
+                document.getElementById('view-flashcards').classList.remove('hidden');
+                document.getElementById('flashcards-title').innerText = `${currentLanguage} - Kelime Kartları`;
+                showNextCard();
+            } else {
+                document.getElementById('view-generic').classList.remove('hidden');
+                
+                let titles = {
+                    'quiz': 'Çoktan Seçmeli', 'reading': 'Okuma Pratikleri', 
+                    'grammar': 'Grammer', 'journal': 'Mini Günlük', 'verbs': 'Fiil Çekimleri'
+                };
+                
+                document.getElementById('generic-title').innerText = `${currentLanguage} - ${titles[moduleId]}`;
+                
+                if (moduleId === 'quiz' && currentLanguage === 'Fransızca') {
+                    document.getElementById('generic-content').innerHTML = generateQuizHtml();
+                } else {
+                    document.getElementById('generic-content').innerHTML = moduleData[currentLanguage][moduleId];
+                }
+                
+                if(moduleId === 'journal') renderJournals();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
