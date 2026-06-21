@@ -6,66 +6,22 @@
     <title>Premium Dil Atölyem</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
     <style>
-        /* --- Tema Değişkenleri --- */
-        :root {
-            --text-main: #1e293b;
-            --text-muted: #475569;
-            --accent: #6366f1;
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --bg-base: #f4f7fe;
-            --grad-1: hsla(253, 100%, 88%, 0.7);
-            --grad-2: hsla(208, 100%, 88%, 0.7);
-            --grad-3: hsla(328, 100%, 88%, 0.5);
-            --border-color: rgba(255, 255, 255, 0.9);
-            --shadow-color: rgba(0, 0, 0, 0.06);
-            --radius: 20px;
-            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        [data-theme="dark"] {
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --accent: #818cf8;
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --bg-base: #0f172a;
-            --grad-1: hsla(253, 50%, 20%, 0.6);
-            --grad-2: hsla(208, 50%, 20%, 0.6);
-            --grad-3: hsla(328, 50%, 20%, 0.4);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --shadow-color: rgba(0, 0, 0, 0.3);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
-
-        body {
-            background-color: var(--bg-base);
-            background-image: radial-gradient(at 0% 0%, var(--grad-1) 0px, transparent 50%),
-                              radial-gradient(at 100% 100%, var(--grad-2) 0px, transparent 50%),
-                              radial-gradient(at 100% 0%, var(--grad-3) 0px, transparent 50%);
-            background-attachment: fixed; color: var(--text-main);
-            min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-            padding: 20px; overflow-x: hidden; padding-top: 80px; 
-        }
-
-        /* --- Üst Kontroller (Mobil Uyumlu) --- */
+        :root { --text-main: #1e293b; --text-muted: #475569; --accent: #6366f1; --card-bg: rgba(255, 255, 255, 0.85); --bg-base: #f4f7fe; --grad-1: hsla(253, 100%, 88%, 0.7); --grad-2: hsla(208, 100%, 88%, 0.7); --grad-3: hsla(328, 100%, 88%, 0.5); --border-color: rgba(255, 255, 255, 0.9); --shadow-color: rgba(0, 0, 0, 0.06); --radius: 20px; --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        [data-theme="dark"] { --text-main: #f8fafc; --text-muted: #cbd5e1; --accent: #818cf8; --card-bg: rgba(30, 41, 59, 0.85); --bg-base: #0f172a; --grad-1: hsla(253, 50%, 20%, 0.6); --grad-2: hsla(208, 50%, 20%, 0.6); --grad-3: hsla(328, 50%, 20%, 0.4); --border-color: rgba(255, 255, 255, 0.1); --shadow-color: rgba(0, 0, 0, 0.3); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
+        body { background-color: var(--bg-base); background-image: radial-gradient(at 0% 0%, var(--grad-1) 0px, transparent 50%), radial-gradient(at 100% 100%, var(--grad-2) 0px, transparent 50%), radial-gradient(at 100% 0%, var(--grad-3) 0px, transparent 50%); background-attachment: fixed; color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; overflow-x: hidden; padding-top: 80px; }
         .top-left-controls { position: absolute; top: 20px; left: 20px; z-index: 100; }
         .top-right-controls { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; align-items: center; z-index: 100; }
-
         .streak-badge { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 50px; font-weight: 600; color: #f97316; display: flex; align-items: center; gap: 5px; box-shadow: 0 4px 15px var(--shadow-color); font-size: 0.9rem;}
         .streak-active { animation: pulse 2s infinite; }
         .icon-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 15px var(--shadow-color); display: flex; align-items: center; justify-content: center; }
         .icon-btn:hover { transform: scale(1.05); }
-
-        /* --- Başlık --- */
         #main-header { text-align: center; margin-bottom: 30px; margin-top: 20px;}
         #main-header h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 5px; }
         #main-header p { color: var(--text-muted); font-size: 1rem; font-weight: 500; }
-
-        /* --- Grid ve Kartlar --- */
         .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; width: 100%; max-width: 1100px; padding: 10px;}
         .card { background: var(--card-bg); backdrop-filter: blur(16px); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 10px 25px var(--shadow-color); transition: 0.4s; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; padding: 40px 20px 30px 20px; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px var(--shadow-color); }
-
         .flag-banner { position: absolute; top: 0; left: 0; width: 100%; height: 15px; border-radius: var(--radius) var(--radius) 0 0; opacity: 0.95; }
         .lang-fr .flag-banner { background: linear-gradient(to right, #002395 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ed2939 66.6%); }
         .lang-de .flag-banner { background: linear-gradient(to right, #000000 33.3%, #dd0000 33.3%, #dd0000 66.6%, #ffce00 66.6%); }
@@ -76,31 +32,21 @@
         .card:hover .card-icon { transform: scale(1.1) rotate(5deg); }
         .card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
         .card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
-
-        /* --- Butonlar --- */
         .btn-back { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 8px 20px; border-radius: 50px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s ease; margin-bottom: 20px; font-size: 0.9rem;}
         .btn-back:hover { background: var(--accent); color: #fff; }
         .btn-primary { background: var(--accent); color: #fff; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.3s; width: 100%; font-size: 1rem; }
         .btn-primary:hover { opacity: 0.9; box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);}
-        
         .btn-bad { border-color: #ef4444; color: #ef4444; background: transparent; }
         .btn-bad:hover { background: #ef4444; color: #fff; }
         .btn-all { border-color: var(--accent); color: var(--accent); background: transparent; }
         .btn-all:hover { background: var(--accent); color: #fff; }
-
-        /* --- Çalışma Alanları (Workspace) --- */
         .workspace { width: 100%; max-width: 900px; background: var(--card-bg); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: 0 15px 35px var(--shadow-color); padding: 30px 20px; animation: slideUp 0.4s forwards; display: flex; flex-direction: column; align-items: center; margin-top: 10px;}
         .workspace h2 { font-size: 1.8rem; margin-bottom: 20px; font-weight: 800; text-align: center;}
-
-        /* --- Günün Kelimesi Widget --- */
         .wotd-widget { background: var(--card-bg); backdrop-filter: blur(10px); border: 1px solid var(--border-color); border-left: 5px solid var(--accent); border-radius: 16px; padding: 15px 20px; margin: 0 auto 25px auto; width: 100%; max-width: 900px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; box-shadow: 0 5px 15px var(--shadow-color); animation: slideDown 0.5s ease-out; gap: 10px;}
         .wotd-label { font-weight: 800; color: var(--accent); margin-right: 10px; font-size: 0.9rem;}
-
-        /* --- Kelime Kartları Özel UI --- */
         .vocab-header-controls { width: 100%; display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 20px; gap: 10px;}
         .vocab-adder { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 600px; margin-bottom: 20px; }
         .vocab-adder input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-main); outline: none; font-family: 'Poppins'; }
-        
         .flashcard-container { width: 100%; max-width: 450px; height: 250px; perspective: 1000px; margin-bottom: 20px; cursor: pointer; }
         .flashcard { width: 100%; height: 100%; position: relative; transition: transform 0.6s; transform-style: preserve-3d; }
         .flashcard.flipped { transform: rotateY(180deg); }
@@ -109,67 +55,43 @@
         .word-text { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
         .meaning-text { font-size: 1.5rem; font-weight: 500; }
         .tts-btn { position: absolute; top: 15px; right: 15px; background: transparent; border: none; font-size: 1.3rem; cursor: pointer; transition: 0.2s; }
-
         .leitner-controls { display: flex; gap: 10px; opacity: 0; pointer-events: none; transition: 0.3s; flex-wrap: wrap; justify-content: center;}
         .leitner-controls.visible { opacity: 1; pointer-events: auto; }
         .btn-hard { background: #ef4444; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 1rem; width: 140px;}
         .btn-easy { background: #10b981; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 1rem; width: 140px;}
-
         .words-list-area { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 10px; margin-top: 20px;}
         .word-item { background: var(--card-bg); border: 1px solid var(--border-color); padding: 15px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px var(--shadow-color); flex-wrap: wrap; gap: 10px;}
         .delete-word-btn { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 8px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; transition: 0.2s;}
         .delete-word-btn:hover { background: #dc2626; color: white;}
-
-        /* --- Giriş Ekranı --- */
         .login-box { width: 100%; max-width: 350px; background: var(--card-bg); padding: 30px 20px; border-radius: 20px; border: 1px solid var(--border-color); display: flex; flex-direction: column; align-items: center; gap: 15px; box-shadow: 0 15px 30px var(--shadow-color); margin-top: 10px;}
         .login-avatar { font-size: 2.5rem; background: rgba(99, 102, 241, 0.1); width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--accent); margin-bottom: -5px;}
         .login-box input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main); font-family: 'Poppins'; outline: none; transition: 0.3s;}
         .login-box input:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);}
-
-        /* --- Custom Modal (Sıfırlama ve Uyarılar İçin) --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 999; display: none; align-items: center; justify-content: center;}
         .modal-overlay.active { display: flex; animation: fadeIn 0.3s forwards;}
         .modal-box { background: var(--card-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.2);}
-
-        /* --- Modül İçerik Tasarımları --- */
         .module-content-box { width: 100%; max-width: 800px; background: var(--card-bg); padding: 30px 20px; border-radius: 20px; border: 1px solid var(--border-color); margin-bottom: 20px; text-align: left; box-shadow: 0 10px 20px var(--shadow-color);}
-        
-        /* Quiz */
         .quiz-question { margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
         .quiz-option { display: flex; align-items: center; width: 100%; text-align: left; background: var(--bg-base); border: 2px solid var(--border-color); padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; cursor: pointer; font-family: 'Poppins'; font-weight: 500; color: var(--text-main); transition: 0.2s; font-size: 0.95rem;}
         .quiz-option:hover { border-color: var(--accent); }
         .quiz-option.correct { background: #dcfce7 !important; border-color: #16a34a !important; color: #166534 !important; font-weight: 700; }
         .quiz-option.wrong { background: #fee2e2 !important; border-color: #dc2626 !important; color: #991b1b !important; }
         .translation-span { display: none; color: #7f8c8d; font-style: italic; font-size: 0.85em; margin-left: auto; font-weight: normal; }
-        
-        /* Hikaye Listesi ve Okuma */
         .story-list-item { background: var(--bg-base); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: space-between; font-weight: 600;}
         .story-list-item:hover { border-color: var(--accent); transform: translateX(5px);}
         .story-content { line-height: 1.8; color: var(--text-main); font-size: 0.95rem; text-align: justify;}
-        
-        /* Günlük */
         .journal-textarea { width: 100%; height: 120px; padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-base); color: var(--text-main); font-family: 'Poppins'; resize: none; outline: none; margin-bottom: 10px;}
         .journal-entries { width: 100%; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
         .journal-entry { background: var(--bg-base); padding: 15px; border-radius: 12px; border-left: 4px solid var(--accent); text-align: left; font-size: 0.9rem;}
-        
         .verb-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: var(--bg-base); border-radius: 12px; overflow: hidden; font-size: 0.9rem;}
         .verb-table th, .verb-table td { padding: 10px; border: 1px solid var(--border-color); text-align: left; }
         .verb-table th { background: var(--accent); color: white; }
-
         .hidden { display: none !important; }
-        
-        /* Mobil Medya Sorguları */
-        @media (min-width: 768px) {
-            .vocab-adder { flex-direction: row; }
-            .top-left-controls { top: 30px; left: 30px; }
-            .top-right-controls { top: 30px; right: 30px; }
-            body { padding-top: 20px; }
-            .vocab-header-controls { flex-direction: row; }
-        }
-
+        @media (min-width: 768px) { .vocab-adder { flex-direction: row; } .top-left-controls { top: 30px; left: 30px; } .top-right-controls { top: 30px; right: 30px; } body { padding-top: 20px; } .vocab-header-controls { flex-direction: row; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); } 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
     </style>
 </head>
 <body>
@@ -178,8 +100,7 @@
         <div class="modal-box">
             <h3 id="custom-modal-title" style="margin-bottom: 15px; font-size: 1.5rem; color: var(--accent);">Bilgi</h3>
             <p id="custom-modal-text" style="margin-bottom: 25px; color: var(--text-muted); font-size: 0.95rem;">Mesaj buraya gelecek.</p>
-            <div id="custom-modal-buttons" style="display: flex; gap: 10px; justify-content: center;">
-                </div>
+            <div id="custom-modal-buttons" style="display: flex; gap: 10px; justify-content: center;"></div>
         </div>
     </div>
 
@@ -200,18 +121,9 @@
     </div>
 
     <div class="grid-container" id="view-languages">
-        <div class="card lang-fr" onclick="selectLanguage('Fransızca')">
-            <div class="flag-banner"></div><div class="card-icon">🗼</div>
-            <h3>Fransızca</h3>
-        </div>
-        <div class="card lang-de" onclick="selectLanguage('Almanca')">
-            <div class="flag-banner"></div><div class="card-icon">🏰</div>
-            <h3>Almanca</h3>
-        </div>
-        <div class="card lang-es" onclick="selectLanguage('İspanyolca')">
-            <div class="flag-banner"></div><div class="card-icon">💃</div>
-            <h3>İspanyolca</h3>
-        </div>
+        <div class="card lang-fr" onclick="selectLanguage('Fransızca')"><div class="flag-banner"></div><div class="card-icon">🗼</div><h3>Fransızca</h3></div>
+        <div class="card lang-de" onclick="selectLanguage('Almanca')"><div class="flag-banner"></div><div class="card-icon">🏰</div><h3>Almanca</h3></div>
+        <div class="card lang-es" onclick="selectLanguage('İspanyolca')"><div class="flag-banner"></div><div class="card-icon">💃</div><h3>İspanyolca</h3></div>
     </div>
 
     <div id="view-modules" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
@@ -224,36 +136,16 @@
                 <span class="wotd-label">🌟 Günün Kelimesi:</span>
                 <strong id="wotd-word" style="font-size: 1.05rem;">...</strong>
             </div>
-            <div>
-                <span id="wotd-meaning" style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">...</span>
-            </div>
+            <div><span id="wotd-meaning" style="color: var(--text-muted); font-style: italic; font-size: 0.9rem;">...</span></div>
         </div>
         
         <div class="grid-container">
-            <div class="card" onclick="startModule('flashcards')">
-                <div class="module-banner"></div><div class="card-icon">🗂️</div>
-                <h3>Kelime Kartları</h3>
-            </div>
-            <div class="card" onclick="startModule('quiz')">
-                <div class="module-banner"></div><div class="card-icon">📝</div>
-                <h3>Çoktan Seçmeli</h3>
-            </div>
-            <div class="card" onclick="startModule('reading')">
-                <div class="module-banner"></div><div class="card-icon">📖</div>
-                <h3>Okuma Pratikleri</h3>
-            </div>
-            <div class="card" onclick="startModule('grammar')">
-                <div class="module-banner"></div><div class="card-icon">📚</div>
-                <h3>Grammer</h3>
-            </div>
-            <div class="card" onclick="startModule('journal')">
-                <div class="module-banner"></div><div class="card-icon">✍️</div>
-                <h3>Mini Günlük</h3>
-            </div>
-            <div class="card" onclick="startModule('verbs')">
-                <div class="module-banner"></div><div class="card-icon">🔄</div>
-                <h3>Fiil Çekimleri</h3>
-            </div>
+            <div class="card" onclick="startModule('flashcards')"><div class="module-banner"></div><div class="card-icon">🗂️</div><h3>Kelime Kartları</h3></div>
+            <div class="card" onclick="startModule('quiz')"><div class="module-banner"></div><div class="card-icon">📝</div><h3>Çoktan Seçmeli (50 Soru)</h3></div>
+            <div class="card" onclick="startModule('reading')"><div class="module-banner"></div><div class="card-icon">📖</div><h3>Okuma Pratikleri</h3></div>
+            <div class="card" onclick="startModule('grammar')"><div class="module-banner"></div><div class="card-icon">📚</div><h3>Grammer</h3></div>
+            <div class="card" onclick="startModule('journal')"><div class="module-banner"></div><div class="card-icon">✍️</div><h3>Mini Günlük</h3></div>
+            <div class="card" onclick="startModule('verbs')"><div class="module-banner"></div><div class="card-icon">🔄</div><h3>Fiil Çekimleri</h3></div>
         </div>
     </div>
 
@@ -263,42 +155,32 @@
         </div>
         
         <div class="login-box">
-            <div class="login-avatar">
-                <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            </div>
+            <div class="login-avatar"><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
             <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 5px;">Hesabına Giriş Yap</h3>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">Verilerini cihazlar arası eşitlemek için.</p>
-            
             <input type="text" placeholder="E-posta veya Kullanıcı Adı">
             <input type="password" placeholder="Şifre">
             <button class="btn-primary" onclick="showCustomAlert('Demo Sürüm', 'Cihazlar arası eşitleme için bir veritabanı (Backend) gereklidir. Verileriniz şu an sadece kullandığınız bu cihazda güvenle saklanmaktadır.')">Giriş Yap</button>
             <button class="btn-primary" style="background: #ef4444; margin-top: 5px;" onclick="triggerReset()">Tüm Verileri Sıfırla</button>
-            
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">
-                Hesabın yok mu? <a href="#" style="color: var(--accent); font-weight: 600; text-decoration: none;">Kayıt Ol</a>
-            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;">Hesabın yok mu? <a href="#" style="color: var(--accent); font-weight: 600; text-decoration: none;">Kayıt Ol</a></p>
         </div>
     </div>
 
     <div id="view-flashcards" class="hidden workspace">
         <div class="vocab-header-controls">
             <button class="btn-back" onclick="showModules()" style="margin-bottom: 0;">← Modüllere Dön</button>
-            
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                 <button class="btn-back btn-bad" onclick="toggleViewList('bad')" style="margin-bottom: 0;">🚨 Zorlandıklarım</button>
                 <button class="btn-back btn-all" onclick="toggleViewList('all')" style="margin-bottom: 0;">📋 Tüm Kelimeler</button>
             </div>
         </div>
-        
         <h2 id="flashcards-title">Kelime Kartları</h2>
-
         <div id="flashcards-main-area" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
             <div class="vocab-adder">
                 <input type="text" id="new-word" placeholder="Yeni kelime yaz...">
                 <input type="text" id="new-meaning" placeholder="Anlamı nedir?">
                 <button class="btn-primary" style="width: auto; min-width: 100px;" onclick="addNewWord()">+ Ekle</button>
             </div>
-
             <div class="flashcard-container" onclick="flipCard()">
                 <div class="flashcard" id="active-flashcard">
                     <div class="flashcard-face">
@@ -311,13 +193,11 @@
                     </div>
                 </div>
             </div>
-
             <div class="leitner-controls" id="leitner-btns">
                 <button class="btn-hard" onclick="handleLeitner(1)">Bilemedim</button>
                 <button class="btn-easy" onclick="handleLeitner(3)">Öğrendim</button>
             </div>
         </div>
-
         <div id="list-area" class="hidden words-list-area">
             <h3 id="list-title" style="margin-bottom: 20px; text-align: center; color: var(--text-main);">Liste</h3>
             <div id="list-container"></div>
@@ -329,23 +209,16 @@
             <button class="btn-back" onclick="showModules()">← Modüllere Dön</button>
         </div>
         <h2 id="generic-title">Modül Adı</h2>
-        <div id="generic-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-            </div>
-    </div>
-
-    <script>
+        <div id="generic-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
+    </div><script>
         let currentLanguage = '';
         let previousView = 'view-languages';
 
-        // --- ÖZEL MODAL (UYARI) YÖNETİMİ ---
         function showCustomAlert(title, text) {
             document.getElementById('custom-modal-title').innerText = title;
             document.getElementById('custom-modal-title').style.color = "var(--accent)";
             document.getElementById('custom-modal-text').innerText = text;
-            
-            document.getElementById('custom-modal-buttons').innerHTML = `
-                <button class="btn-primary" style="width: 100%;" onclick="closeCustomModal()">Tamam</button>
-            `;
+            document.getElementById('custom-modal-buttons').innerHTML = `<button class="btn-primary" style="width: 100%;" onclick="closeCustomModal()">Tamam</button>`;
             document.getElementById('custom-modal').classList.add('active');
         }
 
@@ -353,33 +226,25 @@
             document.getElementById('custom-modal-title').innerText = title;
             document.getElementById('custom-modal-title').style.color = "#ef4444";
             document.getElementById('custom-modal-text').innerText = text;
-            
             document.getElementById('custom-modal-buttons').innerHTML = `
                 <button class="btn-primary" style="background: var(--bg-base); color: var(--text-main); border: 1px solid var(--border-color); width: 120px;" onclick="closeCustomModal()">İptal</button>
                 <button class="btn-primary" style="background: #ef4444; width: 120px;" id="confirm-btn">Evet</button>
             `;
-            
             document.getElementById('confirm-btn').onclick = function() {
                 closeCustomModal();
                 if(confirmCallback) confirmCallback();
             };
-            
             document.getElementById('custom-modal').classList.add('active');
         }
 
-        function closeCustomModal() {
-            document.getElementById('custom-modal').classList.remove('active');
-        }
+        function closeCustomModal() { document.getElementById('custom-modal').classList.remove('active'); }
 
-        // --- STREAK VE TEMA KONTROLÜ ---
         function checkStreak() {
             const today = new Date().toDateString();
             let lastVisit = localStorage.getItem('lastVisit');
             let currentStreak = parseInt(localStorage.getItem('streak')) || 0;
-
             if (lastVisit !== today) {
-                if (lastVisit === new Date(Date.now() - 86400000).toDateString()) currentStreak++;
-                else currentStreak = 1;
+                if (lastVisit === new Date(Date.now() - 86400000).toDateString()) currentStreak++; else currentStreak = 1;
                 localStorage.setItem('lastVisit', today);
                 localStorage.setItem('streak', currentStreak);
             }
@@ -397,22 +262,15 @@
                 document.getElementById('theme-btn').innerText = '☀️';
             }
         }
-        
-        if (localStorage.getItem('theme') === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.getElementById('theme-btn').innerText = '☀️';
-        }
+        if (localStorage.getItem('theme') === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); document.getElementById('theme-btn').innerText = '☀️'; }
         checkStreak();
 
-        // --- VERİ SIFIRLAMA ---
         function triggerReset() {
-            showCustomConfirm('⚠️ Dikkat!', 'Tüm ilerlemen, günlüğün, kelime kumbaran ve çalışma serin tamamen silinecek. Bu işlem geri alınamaz. Emin misin?', function() {
-                localStorage.clear();
-                location.reload();
+            showCustomConfirm('⚠️ Dikkat!', 'Tüm ilerlemen, günlüğün, kelime kumbaran ve çalışma serin tamamen silinecek. Emin misin?', function() {
+                localStorage.clear(); location.reload();
             });
         }
 
-        // --- GÜNÜN KELİMESİ (YENİ SÖZLÜK: 100'ER KELİME - Tüm tırnaklar çift tırnağa çevrildi) ---
         const wotdDailyStock = {
             'Fransızca': [
                 {w:"soleil", m:"güneş"}, {w:"lune", m:"ay"}, {w:"étoile", m:"yıldız"}, {w:"arbre", m:"ağaç"}, {w:"fleur", m:"çiçek"}, {w:"livre", m:"kitap"}, {w:"stylo", m:"kalem"}, {w:"table", m:"masa"}, {w:"chaise", m:"sandalye"}, {w:"fenêtre", m:"pencere"},
@@ -430,12 +288,12 @@
                 {w:"Sonne", m:"güneş"}, {w:"Mond", m:"ay"}, {w:"Stern", m:"yıldız"}, {w:"Baum", m:"ağaç"}, {w:"Blume", m:"çiçek"}, {w:"Buch", m:"kitap"}, {w:"Stift", m:"kalem"}, {w:"Tisch", m:"masa"}, {w:"Stuhl", m:"sandalye"}, {w:"Fenster", m:"pencere"},
                 {w:"Tür", m:"kapı"}, {w:"Wand", m:"duvar"}, {w:"Dach", m:"çatı"}, {w:"Straße", m:"sokak"}, {w:"Stadt", m:"şehir"}, {w:"Land", m:"ülke"}, {w:"Welt", m:"dünya"}, {w:"Zeit", m:"zaman"}, {w:"Stunde", m:"saat"}, {w:"Minute", m:"dakika"},
                 {w:"Sekunde", m:"saniye"}, {w:"Tag", m:"gün"}, {w:"Nacht", m:"gece"}, {w:"Morgen", m:"sabah"}, {w:"Abend", m:"akşam"}, {w:"Woche", m:"hafta"}, {w:"Monat", m:"ay"}, {w:"Jahr", m:"yıl"}, {w:"Mann", m:"adam"}, {w:"Frau", m:"kadın"},
-                {w:"Kind", m:"çocuk"}, {w:"Junge", m:"erkek çocuk"}, {w:"Mädchen", m:"kız"}, {w:"Freund', m:'arkadaş"}, {w:"Familie", m:"aile"}, {w:"Vater", m:"baba"}, {w:"Mutter", m:"anne"}, {w:"Bruder", m:"erkek kardeş"}, {w:"Schwester", m:"kız kardeş"}, {w:"Wasser", m:"su"},
-                {w:"Feuer", m:"ateş"}, {w:"Erde", m:"toprak"}, {w:"Luft', m:'hava"}, {w:"Wind', m:'rüzgar"}, {w:"Regen", m:"yağmur"}, {w:"Schnee", m:"kar"}, {w:"Wolke", m:"bulut"}, {w:"Himmel", m:"gökyüzü"}, {w:"Meer", m:"deniz"}, {w:"Ozean", m:"okyanus"},
+                {w:"Kind", m:"çocuk"}, {w:"Junge", m:"erkek çocuk"}, {w:"Mädchen", m:"kız"}, {w:"Freund", m:"arkadaş"}, {w:"Familie", m:"aile"}, {w:"Vater", m:"baba"}, {w:"Mutter", m:"anne"}, {w:"Bruder", m:"erkek kardeş"}, {w:"Schwester", m:"kız kardeş"}, {w:"Wasser", m:"su"},
+                {w:"Feuer", m:"ateş"}, {w:"Erde", m:"toprak"}, {w:"Luft", m:"hava"}, {w:"Wind", m:"rüzgar"}, {w:"Regen", m:"yağmur"}, {w:"Schnee", m:"kar"}, {w:"Wolke", m:"bulut"}, {w:"Himmel", m:"gökyüzü"}, {w:"Meer", m:"deniz"}, {w:"Ozean", m:"okyanus"},
                 {w:"Fluss", m:"nehir"}, {w:"Berg", m:"dağ"}, {w:"Hügel", m:"tepe"}, {w:"Tal", m:"vadi"}, {w:"Wald", m:"orman"}, {w:"Holz", m:"odun"}, {w:"Tier", m:"hayvan"}, {w:"Hund", m:"köpek"}, {w:"Katze", m:"kedi"}, {w:"Vogel", m:"kuş"},
-                {w:"Fisch", m:"balık"}, {w:"Pferd", m:"at"}, {w:"Kuh", m:"inek"}, {w:"Schaf", m:"koyun"}, {w:"Brot", m:"ekmek"}, {w:"Wein', m:'şarap"}, {w:"Käse", m:"peynir"}, {w:"Fleisch", m:"et"}, {w:"Obst", m:"meyve"}, {w:"Apfel", m:"elma"},
-                {w:"Orange", m:"portakal"}, {w:"rot", m:"kırmızı"}, {w:"blau', m:'mavi"}, {w:"grün", m:"yeşil"}, {w:"gelb", m:"sarı"}, {w:"schwarz", m:"siyah"}, {w:"weiß", m:"beyaz"}, {w:"groß", m:"büyük"}, {w:"klein", m:"küçük"}, {w:"gut", m:"iyi"},
-                {w:"schlecht", m:"kötü"}, {w:"schön", m:"güzel"}, {w:"hässlich", m:"çirkin"}, {w:"heiß", m:"sıcak"}, {w:"kalt", m:"soğuk"}, {w:"neu", m:"yeni"}, {w:"alt", m:"eski"}, {w:"jung", m:"genç"}, {w:"reich', m:'zengin"}, {w:"arm", m:"fakir"},
+                {w:"Fisch", m:"balık"}, {w:"Pferd", m:"at"}, {w:"Kuh", m:"inek"}, {w:"Schaf", m:"koyun"}, {w:"Brot", m:"ekmek"}, {w:"Wein", m:"şarap"}, {w:"Käse", m:"peynir"}, {w:"Fleisch", m:"et"}, {w:"Obst", m:"meyve"}, {w:"Apfel", m:"elma"},
+                {w:"Orange", m:"portakal"}, {w:"rot", m:"kırmızı"}, {w:"blau", m:"mavi"}, {w:"grün", m:"yeşil"}, {w:"gelb", m:"sarı"}, {w:"schwarz", m:"siyah"}, {w:"weiß", m:"beyaz"}, {w:"groß", m:"büyük"}, {w:"klein", m:"küçük"}, {w:"gut", m:"iyi"},
+                {w:"schlecht", m:"kötü"}, {w:"schön", m:"güzel"}, {w:"hässlich", m:"çirkin"}, {w:"heiß", m:"sıcak"}, {w:"kalt", m:"soğuk"}, {w:"neu", m:"yeni"}, {w:"alt", m:"eski"}, {w:"jung", m:"genç"}, {w:"reich", m:"zengin"}, {w:"arm", m:"fakir"},
                 {w:"glücklich", m:"mutlu"}, {w:"traurig", m:"üzgün"}, {w:"stark", m:"güçlü"}, {w:"schwach", m:"zayıf"}, {w:"wahr", m:"doğru"}, {w:"falsch", m:"yanlış"}, {w:"schnell", m:"hızlı"}, {w:"langsam", m:"yavaş"}, {w:"Liebe", m:"aşk"}, {w:"Frieden", m:"barış"}
             ],
             'İspanyolca': [
@@ -445,10 +303,10 @@
                 {w:"niño", m:"çocuk"}, {w:"chico", m:"erkek çocuk"}, {w:"chica", m:"kız"}, {w:"amigo", m:"arkadaş"}, {w:"familia", m:"aile"}, {w:"padre", m:"baba"}, {w:"madre", m:"anne"}, {w:"hermano", m:"erkek kardeş"}, {w:"hermana", m:"kız kardeş"}, {w:"agua", m:"su"},
                 {w:"fuego", m:"ateş"}, {w:"tierra", m:"toprak"}, {w:"aire", m:"hava"}, {w:"viento", m:"rüzgar"}, {w:"lluvia", m:"yağmur"}, {w:"nieve", m:"kar"}, {w:"nube", m:"bulut"}, {w:"cielo", m:"gökyüzü"}, {w:"mar", m:"deniz"}, {w:"océano", m:"okyanus"},
                 {w:"río", m:"nehir"}, {w:"montaña", m:"dağ"}, {w:"colina", m:"tepe"}, {w:"valle", m:"vadi"}, {w:"bosque", m:"orman"}, {w:"madera", m:"odun"}, {w:"animal", m:"hayvan"}, {w:"perro", m:"köpek"}, {w:"gato", m:"kedi"}, {w:"pájaro", m:"kuş"},
-                {w:"pez", m:"balık"}, {w:"caballo", m:"at"}, {w:"vaca", m:"inek"}, {w:"oveja", m:"koyun"}, {w:"pan', m:'ekmek"}, {w:"vino', m:'şarap"}, {w:"queso", m:"peynir"}, {w:"carne", m:"et"}, {w:"fruta", m:"meyve"}, {w:"manzana", m:"elma"},
-                {w:"naranja", m:"portakal"}, {w:"rojo', m:'kırmızı"}, {w:"azul', m:'mavi"}, {w:"verde", m:"yeşil"}, {w:"amarillo", m:"sarı"}, {w:"negro", m:"siyah"}, {w:"blanco", m:"beyaz"}, {w:"grande", m:"büyük"}, {w:"pequeño", m:"küçük"}, {w:"bueno", m:"iyi"},
-                {w:"malo", m:"kötü"}, {w:"hermoso", m:"güzel"}, {w:"feo', m:'çirkin"}, {w:"caliente", m:"sıcak"}, {w:"frío', m:'soğuk"}, {w:"nuevo', m:'yeni"}, {w:"viejo', m:'eski"}, {w:"joven', m:'genç"}, {w:"rico', m:'zengin"}, {w:"pobre', m:'fakir"},
-                {w:"feliz', m:'mutlu"}, {w:"triste', m:'üzgün"}, {w:"fuerte', m:'güçlü"}, {w:"débil', m:'zayıf"}, {w:"verdad', m:'doğru"}, {w:"falso', m:'yanlış"}, {w:"rápido', m:'hızlı"}, {w:"lento', m:'yavaş"}, {w:"amor', m:'aşk"}, {w:"paz', m:'barış"}
+                {w:"pez", m:"balık"}, {w:"caballo", m:"at"}, {w:"vaca", m:"inek"}, {w:"oveja", m:"koyun"}, {w:"pan", m:"ekmek"}, {w:"vino", m:"şarap"}, {w:"queso", m:"peynir"}, {w:"carne", m:"et"}, {w:"fruta", m:"meyve"}, {w:"manzana", m:"elma"},
+                {w:"naranja", m:"portakal"}, {w:"rojo", m:"kırmızı"}, {w:"azul", m:"mavi"}, {w:"verde", m:"yeşil"}, {w:"amarillo", m:"sarı"}, {w:"negro", m:"siyah"}, {w:"blanco", m:"beyaz"}, {w:"grande", m:"büyük"}, {w:"pequeño", m:"küçük"}, {w:"bueno", m:"iyi"},
+                {w:"malo", m:"kötü"}, {w:"hermoso", m:"güzel"}, {w:"feo", m:"çirkin"}, {w:"caliente", m:"sıcak"}, {w:"frío", m:"soğuk"}, {w:"nuevo", m:"yeni"}, {w:"viejo", m:"eski"}, {w:"joven", m:"genç"}, {w:"rico", m:"zengin"}, {w:"pobre", m:"fakir"},
+                {w:"feliz", m:"mutlu"}, {w:"triste", m:"üzgün"}, {w:"fuerte", m:"güçlü"}, {w:"débil", m:"zayıf"}, {w:"verdad", m:"doğru"}, {w:"falso", m:"yanlış"}, {w:"rápido", m:"hızlı"}, {w:"lento", m:"yavaş"}, {w:"amor", m:"aşk"}, {w:"paz", m:"barış"}
             ]
         };
 
@@ -460,117 +318,36 @@
                 const diff = now - start;
                 const oneDay = 1000 * 60 * 60 * 24;
                 const dayOfYear = Math.floor(diff / oneDay);
-                
                 const wotd = stock[dayOfYear % stock.length];
                 document.getElementById('wotd-word').innerText = wotd.w;
                 document.getElementById('wotd-meaning').innerText = wotd.m;
             }
         }
 
-        // --- KELİME KUMBARASI VE AKILLI GÜNCELLEME (MERGE) SİSTEMİ ---
         let vocabBank = [];
         let currentCardIndex = -1;
         let isDeckFinished = false;
 
         const defaultVocab = {
             'Fransızca': [
-                { word: "l'engagement (m.)", meaning: "bağlılık, taahhüt", nextReview: 0, mistakes: 0 },
-                { word: "pouffer", meaning: "kıkırdamak, kendi kendine gülmek", nextReview: 0, mistakes: 0 },
-                { word: "sceller l'amitié", meaning: "dostluğu pekiştirmek", nextReview: 0, mistakes: 0 },
-                { word: "le tabou", meaning: "tabu", nextReview: 0, mistakes: 0 },
-                { word: "avertir d'un retard", meaning: "gecikmeyi bildirmek", nextReview: 0, mistakes: 0 },
-                { word: "les bonnes manières (f.)", meaning: "görgü kuralları", nextReview: 0, mistakes: 0 },
-                { word: "bafouer / respecter", meaning: "çiğnemek / saygı duymak", nextReview: 0, mistakes: 0 },
-                { word: "céder sa place", meaning: "yerini vermek", nextReview: 0, mistakes: 0 },
-                { word: "diverger", meaning: "fikir ayrılığına düşmek", nextReview: 0, mistakes: 0 },
-                { word: "l'interlocuteur", meaning: "muhatap, konuşulan kişi", nextReview: 0, mistakes: 0 },
-                { word: "enseigner", meaning: "öğretmek", nextReview: 0, mistakes: 0 },
-                { word: "éduquer", meaning: "eğitmek, yetiştirmek", nextReview: 0, mistakes: 0 },
-                { word: "détruire", meaning: "yok etmek, tahrip etmek", nextReview: 0, mistakes: 0 },
-                { word: "chaleureux, chaleureuse", meaning: "sıcak, samimi", nextReview: 0, mistakes: 0 },
-                { word: "soulager", meaning: "rahatlatmak, yükünü hafifletmek", nextReview: 0, mistakes: 0 },
-                { word: "les applaudissements", meaning: "alkışlar", nextReview: 0, mistakes: 0 },
-                { word: "la compagnie", meaning: "kumpanya, tiyatro grubu", nextReview: 0, mistakes: 0 },
-                { word: "l'éclairage (m.)", meaning: "ışıklandırma", nextReview: 0, mistakes: 0 },
-                { word: "les sifflets (m.)", meaning: "yuhalamalar, ıslıklar", nextReview: 0, mistakes: 0 },
-                { word: "le chapiteau", meaning: "sirk çadırı", nextReview: 0, mistakes: 0 },
-                { word: "en piste", meaning: "piste, sahneye çıkmaya hazır", nextReview: 0, mistakes: 0 },
-                { word: "le tube", meaning: "hit şarkı, popüler parça", nextReview: 0, mistakes: 0 },
-                { word: "la bande-annonce", meaning: "fragman, tanıtım videosu", nextReview: 0, mistakes: 0 },
-                { word: "se dérouler", meaning: "gerçekleşmek (olaylar için)", nextReview: 0, mistakes: 0 },
-                { word: "traiter de", meaning: "ele almak, konusunu işlemek", nextReview: 0, mistakes: 0 },
-                { word: "l'hommage (m.)", meaning: "saygı duruşu, anma", nextReview: 0, mistakes: 0 },
-                { word: "étincelant(e)", meaning: "parıldayan, göz alıcı", nextReview: 0, mistakes: 0 },
-                { word: "féérique", meaning: "masalsı, peri masalı gibi", nextReview: 0, mistakes: 0 },
-                { word: "rester pétrifié(e)", meaning: "donup kalmak", nextReview: 0, mistakes: 0 },
-                { word: "saisissant(e)", meaning: "çarpıcı, etkileyici", nextReview: 0, mistakes: 0 },
-                { word: "surprenant(e)", meaning: "şaşırtıcı, beklenmedik", nextReview: 0, mistakes: 0 },
-                { word: "un emprunt", meaning: "başka dilden geçen kelime", nextReview: 0, mistakes: 0 },
-                { word: "un faux ami", meaning: "yalancı eş değer kelime", nextReview: 0, mistakes: 0 },
-                { word: "avoir deux bouches", meaning: "iki yüzlü olmak, yalan söylemek", nextReview: 0, mistakes: 0 },
-                { word: "le clavardage", meaning: "internette yazışma, chat", nextReview: 0, mistakes: 0 },
-                { word: "le magasinage", meaning: "alışverişe çıkma", nextReview: 0, mistakes: 0 },
-                { word: "refaire son cercle d'amis", meaning: "arkadaş çevresini yeniden oluşturmak", nextReview: 0, mistakes: 0 },
-                { word: "les haricots (m.)", meaning: "fasulyeler", nextReview: 0, mistakes: 0 },
-                { word: "le chantier naval", meaning: "tersane", nextReview: 0, mistakes: 0 },
-                { word: "l'agglomération (f.)", meaning: "şehir merkezi ve çevre yerleşimleri", nextReview: 0, mistakes: 0 },
-                { word: "la disposition", meaning: "düzen, yerleşim plan", nextReview: 0, mistakes: 0 },
-                { word: "la foule / le monde", meaning: "kalabalık, insan yığını", nextReview: 0, mistakes: 0 },
-                { word: "le tapage", meaning: "gürültü patırtı", nextReview: 0, mistakes: 0 },
-                { word: "la station-service", meaning: "akaryakıt, benzin istasyonu", nextReview: 0, mistakes: 0 },
-                { word: "arrêter son choix", meaning: "kararını kesinleştirmek", nextReview: 0, mistakes: 0 },
-                { word: "établir l'itinéraire", meaning: "güzergahı belirlemek", nextReview: 0, mistakes: 0 },
-                { word: "la manière de se comporter", meaning: "davranış biçimi", nextReview: 0, mistakes: 0 },
-                { word: "Roulez jeunesse !", meaning: "Hadi gençler yola!", nextReview: 0, mistakes: 0 },
-                { word: "le décollage de fusée", meaning: "roket kalkışı", nextReview: 0, mistakes: 0 },
-                { word: "flâner", meaning: "aylak aylak gezinmek", nextReview: 0, mistakes: 0 },
-                { word: "à deux pas (de)", meaning: "iki adım ötesinde", nextReview: 0, mistakes: 0 },
-                { word: "à notre porte", meaning: "kapımızın eşiğinde", nextReview: 0, mistakes: 0 },
-                { word: "passer à travers", meaning: "içinden geçmek", nextReview: 0, mistakes: 0 },
-                { word: "commander", meaning: "sipariş vermek", nextReview: 0, mistakes: 0 },
-                { word: "le concurrent", meaning: "rakip", nextReview: 0, mistakes: 0 },
-                { word: "le vagabondage mental", meaning: "zihinsel serbestlik", nextReview: 0, mistakes: 0 },
-                { word: "tirer une carte", meaning: "kart çekmek", nextReview: 0, mistakes: 0 },
-                { word: "évoluer", meaning: "evrim geçirmek, gelişmek", nextReview: 0, mistakes: 0 },
-                { word: "tricher", meaning: "hile yapmak", nextReview: 0, mistakes: 0 },
-                { word: "se réconcilier avec ses origines", meaning: "kökenleriyle barışmak", nextReview: 0, mistakes: 0 },
-                { word: "captivant(e)", meaning: "sürükleyici, ilgi çekici", nextReview: 0, mistakes: 0 },
-                { word: "la ségrégation", meaning: "ayrım, bölücülük", nextReview: 0, mistakes: 0 },
-                { word: "amer, amère", meaning: "acılaşmış, küskün", nextReview: 0, mistakes: 0 },
-                { word: "l'émancipation (f.)", meaning: "özgürleşme, bağımsızlık", nextReview: 0, mistakes: 0 },
-                { word: "l'adolescence", meaning: "Ergenlik", nextReview: 0, mistakes: 0 },
-                { word: "l'enfance", meaning: "Çocukluk", nextReview: 0, mistakes: 0 },
-                { word: "la génération", meaning: "Nesil / Kuşak", nextReview: 0, mistakes: 0 },
-                { word: "grandir", meaning: "Büyümek", nextReview: 0, mistakes: 0 },
-                { word: "naître", meaning: "Doğmak", nextReview: 0, mistakes: 0 },
-                { word: "l'âme sœur", meaning: "Ruh ikizi", nextReview: 0, mistakes: 0 },
-                { word: "le divorce", meaning: "Boşanma", nextReview: 0, mistakes: 0 },
-                { word: "se marier", meaning: "Evlenmek", nextReview: 0, mistakes: 0 },
-                { word: "la passion", meaning: "Tutku", nextReview: 0, mistakes: 0 },
-                { word: "jaloux, jalouse", meaning: "Kıskanç", nextReview: 0, mistakes: 0 },
-                { word: "le chagrin", meaning: "Keder / Üzüntü", nextReview: 0, mistakes: 0 },
-                { word: "la joie", meaning: "Sevinç / Neşe", nextReview: 0, mistakes: 0 },
-                { word: "l'espoir", meaning: "Umut", nextReview: 0, mistakes: 0 },
-                { word: "l'environnement", meaning: "Çevre", nextReview: 0, mistakes: 0 },
-                { word: "protéger", meaning: "Korumak", nextReview: 0, mistakes: 0 },
-                { word: "l'alimentation", meaning: "Gıda / Beslenme", nextReview: 0, mistakes: 0 },
-                { word: "le covoiturage", meaning: "Araç paylaşımı", nextReview: 0, mistakes: 0 },
-                { word: "l'automobile", meaning: "Otomotiv / Araba sektörü", nextReview: 0, mistakes: 0 },
-                { word: "le neveu", meaning: "Erkek yeğen", nextReview: 0, mistakes: 0 },
-                { word: "le multimédia", meaning: "Multimedya", nextReview: 0, mistakes: 0 },
-                { word: "Cependant", meaning: "Ancak, yine de", nextReview: 0, mistakes: 0 }, 
-                { word: "Pourtant", meaning: "Buna rağmen", nextReview: 0, mistakes: 0 },
-                { word: "Aujourd'hui", meaning: "Bugün", nextReview: 0, mistakes: 0 }, 
-                { word: "Hier", meaning: "Dün", nextReview: 0, mistakes: 0 },
-                { word: "Demain", meaning: "Yarın", nextReview: 0, mistakes: 0 }, 
-                { word: "Parce que", meaning: "Çünkü", nextReview: 0, mistakes: 0 },
-                { word: "Donc", meaning: "Dolayısıyla", nextReview: 0, mistakes: 0 }, 
-                { word: "Souvent", meaning: "Sık sık", nextReview: 0, mistakes: 0 },
-                { word: "Parfois", meaning: "Bazen", nextReview: 0, mistakes: 0 }, 
-                { word: "Toujours", meaning: "Her zaman", nextReview: 0, mistakes: 0 },
-                { word: "Bien que", meaning: "...-e rağmen", nextReview: 0, mistakes: 0 },
-                { word: "Ici", meaning: "Burada", nextReview: 0, mistakes: 0 }, 
-                { word: "Là-bas", meaning: "Orada", nextReview: 0, mistakes: 0 }
+                { word: "l'engagement (m.)", meaning: "bağlılık, taahhüt", nextReview: 0, mistakes: 0 }, { word: "pouffer", meaning: "kıkırdamak, kendi kendine gülmek", nextReview: 0, mistakes: 0 },
+                { word: "sceller l'amitié", meaning: "dostluğu pekiştirmek", nextReview: 0, mistakes: 0 }, { word: "le tabou", meaning: "tabu", nextReview: 0, mistakes: 0 },
+                { word: "avertir d'un retard", meaning: "gecikmeyi bildirmek", nextReview: 0, mistakes: 0 }, { word: "les bonnes manières (f.)", meaning: "görgü kuralları", nextReview: 0, mistakes: 0 },
+                { word: "bafouer / respecter", meaning: "çiğnemek / saygı duymak", nextReview: 0, mistakes: 0 }, { word: "céder sa place", meaning: "yerini vermek", nextReview: 0, mistakes: 0 },
+                { word: "diverger", meaning: "fikir ayrılığına düşmek", nextReview: 0, mistakes: 0 }, { word: "l'interlocuteur", meaning: "muhatap, konuşulan kişi", nextReview: 0, mistakes: 0 },
+                { word: "enseigner", meaning: "öğretmek", nextReview: 0, mistakes: 0 }, { word: "éduquer", meaning: "eğitmek, yetiştirmek", nextReview: 0, mistakes: 0 },
+                { word: "détruire", meaning: "yok etmek, tahrip etmek", nextReview: 0, mistakes: 0 }, { word: "chaleureux, chaleureuse", meaning: "sıcak, samimi", nextReview: 0, mistakes: 0 },
+                { word: "soulager", meaning: "rahatlatmak, hafifletmek", nextReview: 0, mistakes: 0 }, { word: "les applaudissements", meaning: "alkışlar", nextReview: 0, mistakes: 0 },
+                { word: "la compagnie", meaning: "kumpanya, tiyatro grubu", nextReview: 0, mistakes: 0 }, { word: "l'éclairage (m.)", meaning: "ışıklandırma", nextReview: 0, mistakes: 0 },
+                { word: "les sifflets (m.)", meaning: "yuhalamalar, ıslıklar", nextReview: 0, mistakes: 0 }, { word: "le chapiteau", meaning: "sirk çadırı", nextReview: 0, mistakes: 0 },
+                { word: "en piste", meaning: "piste, sahneye çıkmaya hazır", nextReview: 0, mistakes: 0 }, { word: "le tube", meaning: "hit şarkı, popüler parça", nextReview: 0, mistakes: 0 },
+                { word: "la bande-annonce", meaning: "fragman, tanıtım videosu", nextReview: 0, mistakes: 0 }, { word: "se dérouler", meaning: "gerçekleşmek", nextReview: 0, mistakes: 0 },
+                { word: "traiter de", meaning: "ele almak, konusunu işlemek", nextReview: 0, mistakes: 0 }, { word: "l'hommage (m.)", meaning: "saygı duruşu, anma", nextReview: 0, mistakes: 0 },
+                { word: "étincelant(e)", meaning: "parıldayan, göz alıcı", nextReview: 0, mistakes: 0 }, { word: "féérique", meaning: "masalsı, peri masalı gibi", nextReview: 0, mistakes: 0 },
+                { word: "rester pétrifié(e)", meaning: "donup kalmak", nextReview: 0, mistakes: 0 }, { word: "saisissant(e)", meaning: "çarpıcı, etkileyici", nextReview: 0, mistakes: 0 },
+                { word: "surprenant(e)", meaning: "şaşırtıcı, beklenmedik", nextReview: 0, mistakes: 0 }, { word: "un emprunt", meaning: "başka dilden geçen kelime", nextReview: 0, mistakes: 0 },
+                { word: "un faux ami", meaning: "yalancı eş değer kelime", nextReview: 0, mistakes: 0 }, { word: "avoir deux bouches", meaning: "iki yüzlü olmak, yalan söylemek", nextReview: 0, mistakes: 0 },
+                { word: "le clavardage", meaning: "internette yazışma, chat", nextReview: 0, mistakes: 0 }, { word: "le magasinage", meaning: "alışverişe çıkma", nextReview: 0, mistakes: 0 }
             ],
             'Almanca': [
                 { word: "Hallo", meaning: "Merhaba", nextReview: 0, mistakes: 0 }, { word: "Danke", meaning: "Teşekkürler", nextReview: 0, mistakes: 0 },
@@ -588,15 +365,11 @@
             const stored = localStorage.getItem(`vocab_${currentLanguage}`);
             if (stored) {
                 vocabBank = JSON.parse(stored);
-                // Akıllı Güncelleme
                 const defaultList = defaultVocab[currentLanguage];
                 let isUpdated = false;
                 defaultList.forEach(defWord => {
                     const exists = vocabBank.find(v => v.word === defWord.word);
-                    if (!exists) {
-                        vocabBank.push(defWord);
-                        isUpdated = true;
-                    }
+                    if (!exists) { vocabBank.push(defWord); isUpdated = true; }
                 });
                 if (isUpdated) saveVocabulary();
             } else {
@@ -605,9 +378,7 @@
             }
         }
 
-        function saveVocabulary() {
-            localStorage.setItem(`vocab_${currentLanguage}`, JSON.stringify(vocabBank));
-        }
+        function saveVocabulary() { localStorage.setItem(`vocab_${currentLanguage}`, JSON.stringify(vocabBank)); }
 
         function addNewWord() {
             const w = document.getElementById('new-word').value.trim();
@@ -656,45 +427,31 @@
 
         function flipCard() {
             if (isDeckFinished) {
-                vocabBank.forEach(card => card.nextReview = 0);
-                saveVocabulary();
-                showNextCard();
-                return;
+                vocabBank.forEach(card => card.nextReview = 0); saveVocabulary(); showNextCard(); return;
             }
-
             if (currentCardIndex === -1) return;
             const card = document.getElementById('active-flashcard');
             card.classList.toggle('flipped');
-            if (card.classList.contains('flipped')) {
-                document.getElementById('leitner-btns').classList.add('visible');
-            } else {
-                document.getElementById('leitner-btns').classList.remove('visible');
-            }
+            if (card.classList.contains('flipped')) { document.getElementById('leitner-btns').classList.add('visible'); } 
+            else { document.getElementById('leitner-btns').classList.remove('visible'); }
         }
 
-        // Space tuşu ile kart çevirme
         document.addEventListener('keydown', function(event) {
             if(event.code === 'Space' && !document.getElementById('view-flashcards').classList.contains('hidden')) {
                 if(document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
                 event.preventDefault(); 
                 const listArea = document.getElementById('list-area');
-                if(listArea.classList.contains('hidden')) {
-                    flipCard();
-                }
+                if(listArea.classList.contains('hidden')) flipCard();
             }
         });
 
         function handleLeitner(level) {
             event.stopPropagation();
             if (currentCardIndex === -1) return;
-            
             const now = Date.now();
             let card = vocabBank[currentCardIndex];
-
-            // 1=Bilemedim (Hata artar), 3=Öğrendim (Hata sıfırlanır, 1 gün sonra gelir)
             if (level === 1) { card.nextReview = now + (1 * 60 * 1000); card.mistakes = (card.mistakes || 0) + 1; }
             if (level === 3) { card.nextReview = now + (24 * 60 * 60 * 1000); card.mistakes = 0; }
-
             saveVocabulary();
             setTimeout(() => { showNextCard(); }, 300);
         }
@@ -709,16 +466,10 @@
         function toggleViewList(type) {
             const mainArea = document.getElementById('flashcards-main-area');
             const listArea = document.getElementById('list-area');
-            
             if (listArea.classList.contains('hidden') || listArea.getAttribute('data-type') !== type) {
-                mainArea.classList.add('hidden');
-                listArea.classList.remove('hidden');
-                listArea.setAttribute('data-type', type);
-                renderList(type);
+                mainArea.classList.add('hidden'); listArea.classList.remove('hidden'); listArea.setAttribute('data-type', type); renderList(type);
             } else {
-                listArea.classList.add('hidden');
-                mainArea.classList.remove('hidden');
-                showNextCard();
+                listArea.classList.add('hidden'); mainArea.classList.remove('hidden'); showNextCard();
             }
         }
 
@@ -726,20 +477,10 @@
             const container = document.getElementById('list-container');
             const title = document.getElementById('list-title');
             let items = [];
-
-            if (type === 'bad') {
-                title.innerText = "🚨 Zorlandığın Kelimeler";
-                items = vocabBank.filter(c => c.mistakes > 0);
-            } else {
-                title.innerText = `📋 Tüm Kelimeler (${vocabBank.length})`;
-                items = vocabBank;
-            }
+            if (type === 'bad') { title.innerText = "🚨 Zorlandığın Kelimeler"; items = vocabBank.filter(c => c.mistakes > 0); } 
+            else { title.innerText = `📋 Tüm Kelimeler (${vocabBank.length})`; items = vocabBank; }
             
-            if (items.length === 0) {
-                container.innerHTML = '<p style="text-align:center; color: var(--text-muted); margin-top:20px;">Bu liste şu an boş.</p>';
-                return;
-            }
-            
+            if (items.length === 0) { container.innerHTML = '<p style="text-align:center; color: var(--text-muted); margin-top:20px;">Bu liste şu an boş.</p>'; return; }
             container.innerHTML = items.map(c => `
                 <div class="word-item">
                     <div style="flex:1;">
@@ -755,14 +496,11 @@
         function saveJournalEntry() {
             const text = document.getElementById('journal-input').value.trim();
             if(!text) return;
-
             const date = new Date().toLocaleDateString('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
             const entry = { date: date, text: text };
-            
             let journals = JSON.parse(localStorage.getItem(`journal_${currentLanguage}`)) || [];
             journals.unshift(entry); 
             localStorage.setItem(`journal_${currentLanguage}`, JSON.stringify(journals));
-            
             document.getElementById('journal-input').value = '';
             renderJournals();
         }
@@ -770,13 +508,8 @@
         function renderJournals() {
             const container = document.getElementById('journal-list');
             if(!container) return;
-            
             let journals = JSON.parse(localStorage.getItem(`journal_${currentLanguage}`)) || [];
-            if(journals.length === 0) {
-                container.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Henüz kayıt yok.</p>';
-                return;
-            }
-
+            if(journals.length === 0) { container.innerHTML = '<p style="color: var(--text-muted); text-align: center;">Henüz kayıt yok.</p>'; return; }
             container.innerHTML = journals.map(j => `
                 <div class="journal-entry">
                     <div style="font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 5px;">📅 ${j.date}</div>
@@ -785,140 +518,133 @@
             `).join('');
         }
 
-        // --- DİNAMİK QUIZ (SINAV) SİSTEMİ (50 SORU - Array of Objects) ---
-        const quizDataPool = [
-            { word: "l'alimentation", translation: "Gıda / Beslenme", sentence: "Pour rester en bonne santé, il est important d'avoir une bonne _____." },
-            { word: "le multimédia", translation: "Multimedya", sentence: "Internet et la télévision font partie du domaine du _____." },
-            { word: "l'automobile", translation: "Otomotiv / Araba sektörü", sentence: "Les voitures électriques sont l'avenir de _____." },
-            { word: "la téléphonie", translation: "Telekomünikasyon / Telefon sektörü", sentence: "La _____ est devenue un secteur clé grâce aux smartphones." },
-            { word: "l'habillement", translation: "Giyim / Tekstil", sentence: "L'industrie de _____ pollue beaucoup avec la fast fashion." },
-            { word: "le transport", translation: "Ulaşım / Taşımacılık", sentence: "Pour réduire la pollution, il faut utiliser les transports en commun pour le _____." },
-            { word: "le mobilier", translation: "Mobilya", sentence: "J'ai acheté ce canapé d'occasion, il fait partie du _____ de la maison." },
-            { word: "acheter d'occasion", translation: "İkinci el satın almak", sentence: "Pour économiser, je préfère _____ mes vêtements." },
-            { word: "la consommation raisonnée", translation: "Bilinçli tüketim", sentence: "Pour protéger l'environnement, je privilégie _____." },
-            { word: "le modèle circulaire", translation: "Döngüsel model", sentence: "Le recyclage est la base du _____." },
-            { word: "le produit d'occasion", translation: "İkinci el ürün", sentence: "Un _____ coûte souvent moins cher qu'un produit neuf." },
-            { word: "le produit reconditionné", translation: "Yenilenmiş ürün", sentence: "J'ai acheté un smartphone _____ sur internet." },
-            { word: "prolonger la durée de vie", translation: "Kullanım ömrünü uzatmak", sentence: "Réparer son ordinateur permet de _____." },
-            { word: "redonner vie à un objet", translation: "Bir nesneye yeniden hayat vermek", sentence: "Il a réussi à _____ cassé en le peignant." },
-            { word: "réutiliser", translation: "Yeniden kullanmak", sentence: "Au lieu de jeter, nous devons _____ nos emballages." },
-            { word: "revendre", translation: "Tekrar satmak", sentence: "Je vais _____ mon ancien vélo sur internet." },
-            { word: "la seconde main", translation: "İkinci el", sentence: "Le marché de _____ permet d'acheter des vêtements moins chers." },
-            { word: "diminuer son impact", translation: "Etkisini azaltmak", sentence: "Pour _____ sur le climat, je prends le vélo." },
-            { word: "faire le tri", translation: "Düzenlemek / Ayıklamak", sentence: "Mon PC est lent, je dois _____ dans mes logiciels." },
-            { word: "freiner son empreinte carbone", translation: "Karbon ayak izini azaltmak", sentence: "Nous devons _____ pour sauver la planète." },
-            { word: "nettoyer ses données", translation: "Dijital verileri temizlemek", sentence: "Effacer ses vieux emails aide à _____." },
-            { word: "utiliser l'énergie hydraulique", translation: "Hidrolik enerjisi kullanmak", sentence: "Ce barrage permet d'_____." },
-            { word: "donner un coup de balai", translation: "Şöyle bir temizlemek", sentence: "Avant l'arrivée des invités, je vais _____." },
-            { word: "faire un ménage de printemps", translation: "Bahar temizliği yapmak", sentence: "En avril, on aime tous _____." },
-            { word: "les déchets électroniques", translation: "Elektronik atıklar", sentence: "Les vieux téléphones font partie des _____." },
-            { word: "le dioxyde de carbone", translation: "Karbondioksit", sentence: "Les voitures émettent beaucoup de _____." },
-            { word: "émettre des gaz", translation: "Sera gazı salmak", sentence: "Cette usine va _____ très dangereux." },
-            { word: "les émissions", translation: "Sera gazı emisyonları", sentence: "Il faut réduire _____ pour le climat." },
-            { word: "les énergies polluantes", translation: "Kirletici enerjiler", sentence: "L'énergie solaire est préférable face aux _____." },
-            { word: "la pollution invisible", translation: "Görünmez kirlilik", sentence: "Internet cause une _____ importante." },
-            { word: "les recherches énergivores", translation: "Çok enerji tüketen aramalar", sentence: "Regarder des vidéos 4K fait partie des _____." },
-            { word: "la surconsommation numérique", translation: "Aşırı dijital tüketim", sentence: "L'achat compulsif d'écrans favorise _____." },
-            { word: "acheter", translation: "Satın almak", sentence: "Je vais _____ du pain à la boulangerie." },
-            { word: "le bien", translation: "Mal / Ticari eşya", sentence: "Cette maison est un _____ très cher." },
-            { word: "dépenser", translation: "Harcamak", sentence: "Il ne faut pas _____ tout son argent." },
-            { word: "la dépense", translation: "Harcama / Masraf", sentence: "C'est une _____ inutile pour le mois." },
-            { word: "la commande", translation: "Sipariş", sentence: "Je vais payer ma _____ par carte." },
-            { word: "payer", translation: "Ödemek", sentence: "Je dois _____ mes factures aujourd'hui." },
-            { word: "commander", translation: "Sipariş etmek", sentence: "Je vais _____ une pizza pour ce soir." },
-            { word: "le service", translation: "Hizmet", sentence: "La qualité du _____ dans ce restaurant est excellente." },
-            { word: "l'association caritative", translation: "Hayır kurumu", sentence: "Les bénévoles travaillent pour une _____." },
-            { word: "l'auto-stop organisé", translation: "Organize otostop", sentence: "Pour voyager sans voiture, on a essayé _____." },
-            { word: "le cotransportage", translation: "Birlikte eşya taşıma", sentence: "Pour envoyer un gros colis moins cher, j'utilise _____." },
-            { word: "le covoiturage", translation: "Araç paylaşımı", sentence: "Ce site permet de partager les frais grâce au _____." },
-            { word: "faire une bonne action", translation: "İyilik yapmak", sentence: "Donner à manger aux pauvres, c'est _____." },
-            { word: "le geste solidaire", translation: "Dayanışma hareketi", sentence: "Aider son voisin est un beau _____." },
-            { word: "l'initiative solidaire", translation: "Dayanışma girişimi", sentence: "Cette _____ aide les étudiants sans argent." },
-            { word: "offrir", translation: "Sunmak / İkram etmek", sentence: "Je vais lui _____ un cadeau pour son anniversaire." },
-            { word: "partager les frais", translation: "Masrafları paylaşmak", sentence: "On va voyager ensemble pour _____." },
-            { word: "la société coopérative", translation: "Kooperatif şirketi", sentence: "Tous les employés ont des parts dans cette _____." },
-            { word: "à moindre coût", translation: "Daha düşük maliyetle", sentence: "J'ai pu voyager _____ grâce au bus." },
-            { word: "arrondir ses fins de mois", translation: "Ay sonunu getirmek", sentence: "Pour _____, il travaille le week-end." },
-            { word: "la carte bancaire", translation: "Banka kartı", sentence: "Je n'ai pas d'espèces, je paie par _____." },
-            { word: "la commission", translation: "Komisyon", sentence: "Le site prend une petite _____ sur la vente." },
-            { word: "faire un paiement en ligne", translation: "Online ödeme yapmak", sentence: "C'est très sécurisé de _____." },
-            { word: "gratuitement", translation: "Ücretsiz olarak", sentence: "Ce logiciel peut être téléchargé _____." },
-            { word: "payer en liquide", translation: "Nakit ödemek", sentence: "Je préfère _____ plutôt que d'utiliser ma carte." },
-            { word: "payer par carte", translation: "Kartla ödemek", sentence: "Vous pouvez _____ sans contact." },
-            { word: "payer par chèque", translation: "Çekle ödemek", sentence: "Il est rare aujourd'hui de _____." },
-            { word: "le pouvoir d'achat", translation: "Alım gücü", sentence: "L'inflation a fait baisser notre _____." },
-            { word: "le prix", translation: "Fiyat", sentence: "Le _____ de ce pantalon est très bas." },
-            { word: "le client", translation: "Müşteri", sentence: "Le magasin a accueilli un nouveau _____." },
-            { word: "le commerçant", translation: "Esnaf / Tüccar", sentence: "Le _____ du quartier connaît tout le monde." },
-            { word: "le concurrent", translation: "Rakip", sentence: "Cette marque est le principal _____ de notre entreprise." },
-            { word: "le consommateur", translation: "Tüketici", sentence: "Le _____ cherche toujours les meilleurs prix." },
-            { word: "le coursier-livreur", translation: "Kurye", sentence: "Le _____ a apporté mon colis ce matin." },
-            { word: "le particulier", translation: "Şahıs / Bireysel kişi", sentence: "C'est une vente entre _____, sans magasin." },
-            { word: "l'utilisateur", translation: "Kullanıcı", sentence: "Ce site est très simple pour le nouvel _____." },
-            { word: "le vendeur", translation: "Satıcı", sentence: "Le _____ aide les clients dans le magasin." },
-            { word: "l'additif", translation: "Katkı maddesi", sentence: "Ce produit contient un _____ chimique dangereux." },
-            { word: "allergène", translation: "Alerjen", sentence: "Attention, ce plat contient un ingrédient _____." },
-            { word: "la composition", translation: "İçerik", sentence: "Ce savon naturel a une très bonne _____." },
-            { word: "le cosmétique", translation: "Kozmetik ürün", sentence: "Elle n'utilise qu'un seul _____ naturel pour son visage." },
-            { word: "l'ingrédient", translation: "Malzeme / Bileşen", sentence: "La farine est un _____ principal du pain." },
-            { word: "un produit recommandé", translation: "Önerilen ürün", sentence: "Pour la santé, c'est _____." },
-            { word: "un produit à éviter", translation: "Kaçınılması gereken ürün", sentence: "Plein de sucre, c'est _____." },
-            { word: "sain", translation: "Sağlıklı", sentence: "Manger des légumes, c'est très _____." },
-            { word: "la toxicité", translation: "Toksisite", sentence: "La _____ de ce produit chimique est élevée." },
-            { word: "l'expérience de consommation", translation: "Tüketim deneyimi", sentence: "L'ambiance du magasin améliore _____." },
-            { word: "la fraude", translation: "Dolandırıcılık", sentence: "Ce site internet est suspect, attention à la _____." },
-            { word: "laisser un avis en ligne", translation: "İnternette yorum bırakmak", sentence: "J'ai adoré l'hôtel, je vais _____." },
-            { word: "noter", translation: "Puanlamak", sentence: "N'oubliez pas de _____ l'application sur 5 étoiles." },
-            { word: "se méfier", translation: "Güvenmemek / Şüphe duymak", sentence: "Il est conseillé de _____ des offres trop belles." },
-            { word: "la qualité du service", translation: "Hizmet kalitesi", sentence: "La _____ est très importante pour les clients." },
-            { word: "l'activité professionnelle", translation: "Mesleki faaliyet", sentence: "Il a commencé son _____ à 25 ans." },
-            { word: "la carrière", translation: "Kariyer", sentence: "Il a fait une très belle _____ dans la banque." },
-            { word: "le changement de carrière", translation: "Kariyer değişikliği", sentence: "Après 10 ans, elle a fait un _____ total." },
-            { word: "le collaborateur", translation: "İş arkadaşı", sentence: "C'est un excellent _____ dans notre entreprise." },
-            { word: "le collègue", translation: "Meslektaş", sentence: "Mon _____ m'a aidé à terminer le dossier." },
-            { word: "l'emploi", translation: "İş / İstihdam", sentence: "Le taux d'_____ a baissé cette année." },
-            { word: "l'entreprise", translation: "Şirket / İşletme", sentence: "Google est une très grande _____." },
-            { word: "exercer un métier", translation: "Bir meslek icra etmek", sentence: "Il faut un diplôme pour _____ médical." },
-            { word: "l'experience professionnelle", translation: "İş deneyimi", sentence: "Il a beaucoup d'_____ dans ce domaine." },
-            { word: "faire partie d'un service", translation: "Bir departmanın parçası olmak", sentence: "Je suis fier de _____ de communication." },
-            { word: "le métier", translation: "Meslek", sentence: "C'est un _____ très difficile mais passionnant." },
-            { word: "la période d'essai", translation: "Deneme süresi", sentence: "Après 3 mois, ma _____ est terminée." },
-            { word: "le poste", translation: "Pozisyon / Makam", sentence: "Il a obtenu le _____ de directeur." }
-        ];
+        // --- 50 SORULUK QUIZ (SINAV) SİSTEMİ ---
+        const rawQuizDataFr = `l'alimentation|Gıda / Beslenme|Pour rester en bonne santé, il est important d'avoir une bonne _____.
+le multimédia|Multimedya|Internet et la télévision font partie du domaine du _____.
+l'automobile|Otomotiv / Araba sektörü|Les voitures électriques sont l'avenir de _____.
+la téléphonie|Telekomünikasyon / Telefon sektörü|La _____ est devenue un secteur clé grâce aux smartphones.
+l'habillement|Giyim / Tekstil|L'industrie de _____ pollue beaucoup avec la "fast fashion".
+le transport|Ulaşım / Taşımacılık|Pour réduire la pollution, il faut utiliser les transports en commun pour le _____.
+le mobilier|Mobilya|J'ai acheté ce canapé d'occasion, il fait partie du _____ de la maison.
+acheter d'occasion|İkinci el satın almak|Pour économiser, je préfère _____ mes vêtements.
+la consommation raisonnée|Bilinçli tüketim|Pour protéger l'environnement, je privilégie _____.
+le modèle circulaire|Döngüsel model|Le recyclage est la base du _____.
+le produit d'occasion|İkinci el ürün|Un _____ coûte souvent moins cher qu'un produit neuf.
+le produit reconditionné|Yenilenmiş ürün|J'ai acheté un smartphone _____ sur internet.
+prolonger la durée de vie|Kullanım ömrünü uzatmak|Réparer son ordinateur permet de _____.
+redonner vie à un objet|Bir nesneye yeniden hayat vermek|Il a réussi à _____ cassé en le peignant.
+réutiliser|Yeniden kullanmak|Au lieu de jeter, nous devons _____ nos emballages.
+revendre|Tekrar satmak|Je vais _____ mon ancien vélo sur internet.
+la seconde main|İkinci el|Le marché de _____ permet d'acheter des vêtements moins chers.
+diminuer son impact|Etkisini azaltmak|Pour _____ sur le climat, je prends le vélo.
+faire le tri dans ses logiciels|Yazılımlarını düzenlemek|Mon PC est lent, je dois _____.
+freiner son empreinte carbone|Karbon ayak izini azaltmak|Nous devons _____ pour sauver la planète.
+nettoyer ses données numériques|Dijital verileri temizlemek|Effacer ses vieux emails aide à _____.
+utiliser l'énergie hydraulique|Hidrolik enerjisi kullanmak|Ce barrage permet d'_____.
+donner un coup de balai|Şöyle bir temizlemek|Avant l'arrivée des invités, je vais _____.
+faire un ménage de printemps|Bahar temizliği yapmak|En avril, on aime tous _____.
+les déchets électroniques|Elektronik atıklar|Les vieux téléphones font partie des _____.
+le dioxyde de carbone|Karbondioksit|Les voitures émettent beaucoup de _____.
+émettre des gaz à effet de serre|Sera gazı salmak|Cette usine va _____ très dangereux.
+les émissions de gaz|Sera gazı emisyonları|Il faut réduire _____ pour le climat.
+les énergies polluantes|Kirletici enerjiler|L'énergie solaire est préférable face aux _____.
+la pollution invisible|Görünmez kirlilik|Internet cause une _____ importante.
+les recherches énergivores|Çok enerji tüketen aramalar|Regarder des vidéos 4K fait partie des _____.
+la surconsommation numérique|Aşırı dijital tüketim|L'achat compulsif d'écrans favorise _____.
+acheter|Satın almak|Je vais _____ du pain à la boulangerie.
+le bien|Mal / Ticari eşya|Cette maison est un _____ très cher.
+dépenser|Harcamak|Il ne faut pas _____ tout son argent.
+la dépense|Harcama / Masraf|C'est une _____ inutile pour le mois.
+la commande|Sipariş|Je vais payer ma _____ par carte.
+payer|Ödemek|Je dois _____ mes factures aujourd'hui.
+commander|Sipariş etmek|Je vais _____ une pizza pour ce soir.
+le service|Hizmet|La qualité du _____ dans ce restaurant est excellente.
+l'association caritative|Hayır kurumu|Les bénévoles travaillent pour une _____.
+l'auto-stop organisé|Organize otostop|Pour voyager sans voiture, on a essayé _____.
+le cotransportage|Birlikte eşya taşıma|Pour envoyer un gros colis moins cher, j'utilise _____.
+le covoiturage|Araç paylaşımı|Ce site permet de partager les frais grâce au _____.
+faire une bonne action|İyilik yapmak|Donner à manger aux pauvres, c'est _____.
+le geste solidaire|Dayanışma hareketi|Aider son voisin est un beau _____.
+l'initiative solidaire|Dayanışma girişimi|Cette _____ aide les étudiants sans argent.
+offrir|Sunmak / İkram etmek|Je vais lui _____ un cadeau pour son anniversaire.
+partager les frais|Masrafları paylaşmak|On va voyager ensemble pour _____.
+la société coopérative|Kooperatif şirketi|Tous les employés ont des parts dans cette _____.
+à moindre coût|Daha düşük maliyetle|J'ai pu voyager _____ grâce au bus.
+arrondir ses fins de mois|Ay sonunu getirmek|Pour _____, il travaille le week-end.
+la carte bancaire|Banka kartı|Je n'ai pas d'espèces, je paie par _____.
+la commission|Komisyon|Le site prend une petite _____ sur la vente.
+faire un paiement en ligne|Online ödeme yapmak|C'est très sécurisé de _____.
+gratuitement|Ücretsiz olarak|Ce logiciel peut être téléchargé _____.
+payer en liquide|Nakit ödemek|Je préfère _____ plutôt que d'utiliser ma carte.
+payer par carte|Kartla ödemek|Vous pouvez _____ sans contact.
+payer par chèque|Çekle ödemek|Il est rare aujourd'hui de _____.
+le pouvoir d'achat|Alım gücü|L'inflation a fait baisser notre _____.
+le prix|Fiyat|Le _____ de ce pantalon est très bas.
+le client|Müşteri|Le magasin a accueilli un nouveau _____.
+le commerçant|Esnaf / Tüccar|Le _____ du quartier connaît tout le monde.
+le concurrent|Rakip|Cette marque est le principal _____ de notre entreprise.
+le consommateur|Tüketici|Le _____ cherche toujours les meilleurs prix.
+le coursier-livreur|Kurye|Le _____ a apporté mon colis ce matin.
+le particulier|Şahıs / Bireysel kişi|C'est une vente entre _____, sans magasin.
+l'utilisateur|Kullanıcı|Ce site est très simple pour le nouvel _____.
+le vendeur|Satıcı|Le _____ aide les clients dans le magasin.
+l'additif|Katkı maddesi|Ce produit contient un _____ chimique dangereux.
+allergène|Alerjen|Attention, ce plat contient un ingrédient _____.
+la composition|İçerik|Ce savon naturel a une très bonne _____.
+le cosmétique|Kozmetik ürün|Elle n'utilise qu'un seul _____ naturel pour son visage.
+l'ingrédient|Malzeme / Bileşen|La farine est un _____ principal du pain.
+un produit recommandé|Önerilen ürün|Pour la santé, c'est _____.
+un produit à éviter|Kaçınılması gereken ürün|Plein de sucre, c'est _____.
+sain|Sağlıklı|Manger des légumes, c'est très _____.
+la toxicité|Toksisite|La _____ de ce produit chimique est élevée.
+l'expérience de consommation|Tüketim deneyimi|L'ambiance du magasin améliore _____.
+la fraude|Dolandırıcılık|Ce site internet est suspect, attention à la _____.
+laisser un avis en ligne|İnternette yorum bırakmak|J'ai adoré l'hôtel, je vais _____.
+noter|Puanlamak|N'oubliez pas de _____ l'application sur 5 étoiles.
+se méfier|Güvenmemek / Şüphe duymak|Il est conseillé de _____ des offres trop belles.
+la qualité du service|Hizmet kalitesi|La _____ est très importante pour les clients.
+l'activité professionnelle|Mesleki faaliyet|Il a commencé son _____ à 25 ans.
+la carrière|Kariyer|Il a fait une très belle _____ dans la banque.
+le changement de carrière|Kariyer değişikliği|Après 10 ans, elle a fait un _____ total.
+le collaborateur|İş arkadaşı|C'est un excellent _____ dans notre entreprise.
+le collègue|Meslektaş|Mon _____ m'a aidé à terminer le dossier.
+l'emploi|İş / İstihdam|Le taux d'_____ a baissé cette année.
+l'entreprise|Şirket / İşletme|Google est une très grande _____.
+exercer un métier|Bir meslek icra etmek|Il faut un diplôme pour _____ médical.
+l'experience professionnelle|İş deneyimi|Il a beaucoup d'_____ dans ce domaine.
+faire partie d'un service|Bir departmanın parçası olmak|Je suis fier de _____ de communication.
+le métier|Meslek|C'est un _____ très difficile mais passionnant.
+la période d'essai|Deneme süresi|Après 3 mois, ma _____ est terminée.
+le poste|Pozisyon / Makam|Il a obtenu le _____ de directeur.`;
 
         function generateQuizHtml() {
-            let quizData = [...quizDataPool];
+            const lines = rawQuizDataFr.split('\n');
+            const quizData = [];
+            lines.forEach(line => {
+                if(line.trim() !== '') {
+                    const parts = line.split('|');
+                    if(parts.length >= 3) quizData.push({ word: parts[0].trim(), translation: parts[1].trim(), sentence: parts[2].trim() });
+                }
+            });
+
             quizData.sort(() => Math.random() - 0.5);
-            let selectedQuestions = quizData.slice(0, 50); // 50 Soru
-            
+            let selectedQuestions = quizData.slice(0, 50); // Tam 50 soru
             let finalHtml = `<div class="module-content-box">`;
 
             selectedQuestions.forEach((item, index) => {
                 let distractors = [];
                 while(distractors.length < 3) {
                     let randItem = quizData[Math.floor(Math.random() * quizData.length)];
-                    if(randItem.word !== item.word && !distractors.find(d => d.word === randItem.word)) {
-                        distractors.push(randItem);
-                    }
+                    if(randItem.word !== item.word && !distractors.find(d => d.word === randItem.word)) distractors.push(randItem);
                 }
-                
                 let options = [item, ...distractors];
                 options.sort(() => Math.random() - 0.5);
-                
                 let ansIndex = options.findIndex(opt => opt.word === item.word);
                 
-                finalHtml += `
-                    <div class="quiz-question">
-                        <h3 style="margin-bottom: 15px; color: var(--accent); font-size: 1.2rem;">Soru ${index + 1}</h3>
-                        <p style="font-size: 1.05rem; margin-bottom: 20px;">${item.sentence}</p>`;
-                
+                finalHtml += `<div class="quiz-question"><h3 style="margin-bottom: 15px; color: var(--accent); font-size: 1.2rem;">Soru ${index + 1}</h3><p style="font-size: 1.05rem; margin-bottom: 20px;">${item.sentence}</p>`;
                 options.forEach((opt, optIndex) => {
                     let isCorrect = (optIndex === ansIndex);
-                    finalHtml += `
-                        <label class="quiz-option" data-correct="${isCorrect}" onclick="checkAnswer(this, ${isCorrect})">
-                            <input type="radio" style="display:none;">
-                            ${opt.word} <span class="translation-span"> - ${opt.translation}</span>
-                        </label>`;
+                    finalHtml += `<label class="quiz-option" data-correct="${isCorrect}" onclick="checkAnswer(this, ${isCorrect})"><input type="radio" style="display:none;">${opt.word} <span class="translation-span"> - ${opt.translation}</span></label>`;
                 });
                 finalHtml += `</div>`;
             });
@@ -932,23 +658,12 @@
             if (parent.getAttribute('data-answered') === 'true') return;
             parent.setAttribute('data-answered', 'true');
 
-            if(isCorrect) {
-                btn.classList.add('correct');
-                btn.innerHTML += " ✅ Doğru!";
-            } else {
-                btn.classList.add('wrong');
-                btn.innerHTML += " ❌ Yanlış";
-                buttons.forEach(b => {
-                    if(b.getAttribute('data-correct') === 'true') {
-                        b.classList.add('correct');
-                    }
-                });
+            if(isCorrect) { btn.classList.add('correct'); btn.innerHTML += " ✅ Doğru!"; } 
+            else {
+                btn.classList.add('wrong'); btn.innerHTML += " ❌ Yanlış";
+                buttons.forEach(b => { if(b.getAttribute('data-correct') === 'true') b.classList.add('correct'); });
             }
-            
-            buttons.forEach(b => {
-                const transSpan = b.querySelector('.translation-span');
-                if(transSpan) transSpan.style.display = 'inline';
-            });
+            buttons.forEach(b => { const transSpan = b.querySelector('.translation-span'); if(transSpan) transSpan.style.display = 'inline'; });
         }
 
         // --- OKUMA PRATİKLERİ ---
@@ -1021,316 +736,158 @@
         };
 
         function generateReadingListHtml() {
-            let html = `<div class="module-content-box" id="reading-list-container">`;
-            html += `<h3 style="margin-bottom: 20px; color: var(--accent);">Fransızca Okuma Metinleri</h3>`;
-            
-            for (const key in stories) {
-                html += `
-                    <div class="story-list-item" onclick="openStory('${key}')">
-                        <span>📚 ${stories[key].title}</span>
-                        <span style="color: var(--accent); font-size:0.85rem;">Okumak için tıkla →</span>
-                    </div>
-                `;
-            }
-            html += `</div>`;
-            return html;
+            let html = `<div class="module-content-box" id="reading-list-container"><h3 style="margin-bottom: 20px; color: var(--accent);">Fransızca Okuma Metinleri</h3>`;
+            for (const key in stories) { html += `<div class="story-list-item" onclick="openStory('${key}')"><span>📚 ${stories[key].title}</span><span style="color: var(--accent); font-size:0.85rem;">Okumak için tıkla →</span></div>`; }
+            html += `</div>`; return html;
         }
 
         function openStory(storyKey) {
             const container = document.getElementById('generic-content');
-            let html = `
-                <div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 15px; max-width: 800px;">
-                    <button class="btn-back" style="margin-bottom: 0; padding: 5px 15px; font-size: 0.85rem;" onclick="startModule('reading')">← Hikaye Listesine Dön</button>
-                </div>
-                <div class="module-content-box" style="margin-bottom: 50px;">
-                    <h3 style="margin-bottom: 25px; color: var(--accent); font-size: 1.6rem; text-align: center;">${stories[storyKey].title}</h3>
-                    ${stories[storyKey].content}
-                </div>
-            `;
-            container.innerHTML = html;
+            container.innerHTML = `<div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 15px; max-width: 800px;"><button class="btn-back" style="margin-bottom: 0; padding: 5px 15px; font-size: 0.85rem;" onclick="startModule('reading')">← Hikaye Listesine Dön</button></div><div class="module-content-box" style="margin-bottom: 50px;"><h3 style="margin-bottom: 25px; color: var(--accent); font-size: 1.6rem; text-align: center;">${stories[storyKey].title}</h3>${stories[storyKey].content}</div>`;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
 
         // --- GRAMER VE DİĞER MODÜL VERİLERİ (BİRLEŞTİRİLMİŞ) ---
         const moduleData = {
             'Fransızca': {
                 grammar: `
                     <div class="module-content-box">
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">1. Discours Rapporté & Zaman ve Gün Değişimleri (Dolaylı Anlatım)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fransızcada bir kişinin sözlerini, düşüncelerini veya sorularını üçüncü bir kişiye aktarırken kullandığımız mekanizmaya "Discours Rapporté" (Dolaylı Anlatım) denir. B1 seviyesinin en hayati ve karmaşık konularından biridir. Sistemin zorluğu, aktarımı yapan "giriş fiilinin" (dire, répondre, affirmer, demander vb.) zamanına bağlı olarak içerideki tüm yapının değişmek zorunda kalmasıdır.</p>
-                        
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">1.1. Giriş Fiili Geçmiş Zamanda Olduğunda (La Concordance des Temps)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Eğer sözü aktaran ana fiil geçmiş bir zamandaysa (Passé Composé, Imparfait, Plus-que-parfait vb. örn: Il a dit que...), aktarılan orijinal cümlenin zamanı kronolojik olarak "bir adım geriye" kaymak zorundadır. Bu kurala "Zamanların Uyumu" (Concordance des temps) denir ve istisnası yoktur.</p>
-                        
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">1. Discours Rapporté & Zaman Uyumu</h3>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fransızcada bir kişinin sözlerini üçüncü bir kişiye aktarırken kullandığımız mekanizmaya "Discours Rapporté" denir. Eğer giriş fiili geçmiş zamandaysa, içerideki cümlenin zamanı bir adım geriye kayar:</p>
                         <div style="overflow-x: auto;">
                             <table class="verb-table" style="width: 100%;">
-                                <tr><th>Doğrudan Söylenen Sözün Zamanı (Direct)</th><th>Geçmiş Zamanda Aktarılırken Dönüştüğü Zaman (Indirect)</th><th>Mantıksal Açıklama</th></tr>
-                                <tr><td>Présent (Şimdiki/Geniş Zaman)</td><td>L'Imparfait (Geçmişin Hikayesi)</td><td>Sözün söylendiği an geçmişte kaldığı için, o anki "şimdiki zaman" artık geçmişin süregelen bir durumudur.</td></tr>
-                                <tr><td>Passé Composé / Passé Simple</td><td>Le Plus-que-parfait (Miş'li Geçmiş)</td><td>Zaten geçmişte olmuş bir olayı geçmişten aktarıyorsanız, bu durum "geçmişin geçmişi" olur.</td></tr>
-                                <tr><td>Futur Simple (Gelecek Zaman)</td><td>Le Conditionnel Présent (Şart Kipi/Geçmişteki Gelecek)</td><td>Geçmişteki bir noktadan geleceğe bakıldığında, bu artık kesin bir gelecek değil, bir ihtimal/varsayım haline gelir.</td></tr>
-                                <tr><td>Futur Antérieur</td><td>Le Conditionnel Passé</td><td>Geçmişteki bir gelecekte tamamlanacak eylem, artık yaşanmamış bir geçmiş ihtimaline döner.</td></tr>
-                                <tr><td>Impératif (Emir Kipi)</td><td>De + Infinitif (Mastar Hali)</td><td>Emir doğrudan verilir. Dolaylı anlatımda emir ortadan kalkar, "yapması söylendi" şekline (mastara) dönüşür.</td></tr>
+                                <tr><th>Direct</th><th>Indirect</th></tr>
+                                <tr><td>Présent</td><td>Imparfait</td></tr>
+                                <tr><td>Passé Composé / Passé Simple</td><td>Plus-que-parfait</td></tr>
+                                <tr><td>Futur Simple</td><td>Conditionnel Présent</td></tr>
+                                <tr><td>Futur Antérieur</td><td>Conditionnel Passé</td></tr>
+                                <tr><td>Impératif</td><td>De + Infinitif</td></tr>
                             </table>
                         </div>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-top: 15px; margin-bottom: 15px;">Direct: Marie a annoncé: "Je vais en France l'année prochaine." (Présent)<br>Marie duyurdu: "Gelecek yıl Fransa'ya gidiyorum."<br>Indirect: Marie a annoncé qu'elle allait en France l'année suivante. (Imparfait)<br>Marie, sonraki yıl Fransa'ya gittiğini/gideceğini duyurdu.<br>Analiz: Giriş fiili (a annoncé) Passé Composé olduğu için içerideki "vais" fiili Imparfait (allait) oldu. "Je", konuşan Marie olduğu için "elle" oldu. "L'année prochaine" ise "l'année suivante" oldu.</p>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-top: 15px; margin-bottom: 15px;">Direct: Marie a annoncé: "Je vais en France l'année prochaine."<br>Indirect: Marie a annoncé qu'elle allait en France l'année suivante.</p>
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">1.2. Zaman ve Mekan Zarflarının Değişim Tablosu</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Sözün söylendiği "an" ve "mekan" ile aktarıldığı "an" ve "mekan" aynı olmadığı için, zaman ve yer bildiren kelimelerin referans noktaları değişir. Bu kelimeleri değiştirmemek doğrudan bir dilbilgisi hatasıdır.</p>
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">2. Edatlar (Les Prépositions)</h3>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">
+                            <li><strong>Şehirler:</strong> Daima À edatı alırlar (Örn: Je vais à Paris).</li>
+                            <li><strong>Dişil Ülkeler (-e ile bitenler):</strong> Daima EN edatı alırlar (Örn: Je vais en France).</li>
+                            <li><strong>Erkil Ülkeler:</strong> Daima AU edatı alırlar (Örn: Je vais au Japon). İstisna: Sesli harfle başlarsa EN alır (en Iran).</li>
+                        </ul>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">3. Bağlaçlar (Les Connecteurs Logiques)</h3>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">
+                            <li><strong>Parce que:</strong> Standart neden bildirir. Cümle ortasındadır.</li>
+                            <li><strong>Comme:</strong> DAİMA cümlenin en başında yer almak zorundadır.</li>
+                            <li><strong>Bien que + SUBJONCTIF:</strong> -e rağmen. Kendisinden sonra Subjonctif kipi alır. (Bien qu'il pleuve...)</li>
+                            <li><strong>Malgré + İSİM:</strong> -e rağmen. Asla fiil almaz. (Malgré la pluie...)</li>
+                        </ul>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">4. Zaman Edatları</h3>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">
+                            <li><strong>DEPUIS:</strong> Geçmişte başlamış ve hala devam etmektedir.</li>
+                            <li><strong>PENDANT:</strong> Geçmişte başlamış, belli bir süre devam etmiş ve tamamen bitmiştir.</li>
+                            <li><strong>EN:</strong> Bir işin tamamlanması için toplam harcanan süreyi gösterir.</li>
+                            <li><strong>DANS:</strong> Gelecekteki bir başlangıcı ifade eder.</li>
+                        </ul>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">5. Le Subjonctif (Dilek ve İstek Kipi)</h3>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Subjonctif kullanımını zorunlu kılan 4 temel durum: Zorunluluk, İstek, Duygu ve Şüphe/Belirsizliktir.<br>Oluşumu: Fiilin Indicatif Présent "Ils" çekimindeki -ent atılır. Köke -e, -es, -e, -ions, -iez, -ent eklenir.</p>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">6. Le Passif (Edilgen Yapı)</h3>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Aktif cümlenin nesnesi başa alınır, Être yardımcı fiili o zamanda çekilir ve ana fiilin Participe Passé hali eklenir. Participe Passé ile cümlenin başındaki "yeni özne" arasında mutlaka cinsiyet ve sayı uyumu (accord) yapılmak zorundadır.</p>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">7. Le Gérondif (Zarf Fiil)</h3>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fiilin Indicatif Présent Nous şahıs çekimindeki -ons atılır, önüne En ve arkasına -ant getirilir. (Örn: En regardant - İzlerken).</p>
+
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">8. Les Pronoms Compléments</h3>
+                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">COD (le, la, les) doğrudan nesnelerin yerini tutar; COI (lui, leur) ise arasına "à" alan SADECE CANLI varlıkların yerini tutar. "Y" mekanları, "EN" ise miktar veya "de" alan kavramları temsil eder.</p>
                         
-                        <div style="overflow-x: auto;">
-                            <table class="verb-table" style="width: 100%;">
-                                <tr><th>Doğrudan Anlatım (Le style direct)</th><th>Dolaylı Anlatım (Le style indirect)</th><th>Türkçe Düşünce Yapısı</th></tr>
-                                <tr><td>Aujourd'hui (Bugün)</td><td>Ce jour-là (O gün)</td><td>Dün söylenen "bugün", şu an "o gün" olmuştur.</td></tr>
-                                <tr><td>Hier (Dün)</td><td>La veille (Önceki gün / Arifesi)</td><td>Onun için "dün" olan gün, aktarıldığı anın referansında "önceki gün"dür.</td></tr>
-                                <tr><td>Demain (Yarın)</td><td>Le lendemain (Ertesi gün)</td><td>Onun "yarın"ı, o konuşmanın yapıldığı günün "ertesi günü"dür.</td></tr>
-                                <tr><td>Ce matin / Ce soir (Bu sabah / Bu akşam)</td><td>Ce matin-là / Ce soir-là (O sabah / O akşam)</td><td>"Bu" işaret sıfatı "o" şeklinde geçmişe itilir.</td></tr>
-                                <tr><td>Le mois prochain (Gelecek ay)</td><td>Le mois suivant (Sonraki / Takip eden ay)</td><td>Gelecek olan bir şey kalmamıştır, sırasıyla takip eden ay vardır.</td></tr>
-                                <tr><td>La semaine dernière (Geçen hafta)</td><td>La semaine précédente (Önceki / Bir evvelki hafta)</td><td>Geçen hafta kavramı konuşulan ana göre "önceki hafta" olur.</td></tr>
-                                <tr><td>Il y a 3 jours (3 gün önce)</td><td>3 jours plus tôt / 3 jours avant (3 gün daha erken/evvel)</td><td>"Önce" (il y a) kelimesi her zaman "daha erken" (plus tôt) şekline dönüşür.</td></tr>
-                                <tr><td>Dans 2 ans (2 yıl içinde/sonra)</td><td>2 ans plus tard / 2 ans après (2 yıl daha sonra)</td><td>Geleceğe işaret eden "dans" edatı "plus tard" zarfına evrilir.</td></tr>
-                                <tr><td>Ici (Burada)</td><td>Là / Là-bas (Orada / Oracıkta)</td><td>Konuşanın "burası" dediği yer, aktaran için "orası"dır.</td></tr>
-                            </table>
-                        </div>
+                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">9. Hipotezler (L'Hypothèse avec Si)</h3>
+                        <ul style="margin-left: 20px; line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">
+                            <li>Si + Présent -> Futur Simple. (Muhtemel gelecek)</li>
+                            <li>Si + Imparfait -> Conditionnel Présent. (Şimdiki zamanda hayali)</li>
+                            <li>Si + Plus-que-parfait -> Conditionnel Passé. (Geçmişte yaşanmış, pişmanlık)</li>
+                        </ul>
+                    </div>`,
+                journal: `<div class="module-content-box"><textarea id="journal-input" class="journal-textarea" placeholder="Aujourd'hui, j'ai..."></textarea><div style="text-align: right;"><button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Kaydet</button></div><h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3><div id="journal-list" class="journal-entries"></div></div>`,
+                verbs: `
+                    <div class="module-content-box" style="overflow-x: auto;">
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">INDICATIF - Présent (Geniş Zaman)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>parle</td><td>finis</td><td>suis</td><td>ai</td><td>vais</td></tr><tr><td>Tu</td><td>parles</td><td>finis</td><td>es</td><td>as</td><td>vas</td></tr><tr><td>Il/Elle</td><td>parle</td><td>finit</td><td>est</td><td>a</td><td>va</td></tr><tr><td>Nous</td><td>parlons</td><td>finissons</td><td>sommes</td><td>avons</td><td>allons</td></tr><tr><td>Vous</td><td>parlez</td><td>finissez</td><td>êtes</td><td>avez</td><td>allez</td></tr><tr><td>Ils/Elles</td><td>parlent</td><td>finissent</td><td>sont</td><td>ont</td><td>vont</td></tr></table>
 
-                        <h4 style="margin-bottom: 10px; margin-top: 15px; color: var(--text-main); font-size: 1.2rem;">1.3. Soru Cümlelerinin Dolaylı Aktarımı (L'Interrogation Indirecte)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Sınavlarda "Zamanların uyumu" kadar sık sorulan diğer bir konu, soruları aktarmaktır. Bir soruyu dolaylı aktarırken şunlara dikkat edilir:<br>
-                        1. Soru işareti (?) kaldırılır. Çünkü cümle artık bir soru değil, bir bildirme cümlesidir. (Bana ... olup olmadığını sordu.)<br>
-                        2. Özne-Fiil devrikliği (Inversion) düzeltilir. "Viens-tu ?" yerine özne başa geçer.<br>
-                        3. Soru kelimeleri evrim geçirir:<br>
-                        • Est-ce que / Inversion (Kapalı Sorular Evet/Hayır): "Si" (olup olmadığı) bağlacına dönüşür.<br>
-                        Direct: Il m'a demandé: "Est-ce que tu as faim?" (Aç mısın?)<br>
-                        Indirect: Il m'a demandé si j'avais faim. (Bana aç olup olmadığımı sordu.)<br>
-                        • Qu'est-ce que / Que (Nesne soran "Ne?"): "Ce que" bağlacına dönüşür.<br>
-                        Direct: Il m'a demandé: "Qu'est-ce que tu fais?" (Ne yapıyorsun?)<br>
-                        Indirect: Il m'a demandé ce que je faisais. (Bana ne yaptığımı sordu.)<br>
-                        • Qu'est-ce qui (Özne soran "Ne?"): "Ce qui" bağlacına dönüşür.<br>
-                        Direct: Il a demandé: "Qu'est-ce qui se passe?" (Ne oluyor?)<br>
-                        Indirect: Il a demandé ce qui se passait. (Ne olduğunu sordu.)<br>
-                        • Diğer soru zarfları (Où, Quand, Comment, Pourquoi, Qui): Aynen korunurlar.<br>
-                        Direct: Elle m'a demandé: "Où vas-tu?"<br>
-                        Indirect: Elle m'a demandé où j'allais.<br><br>
-                        <strong>B1 SINAV TUZAĞI: GIRIŞ FIILI PRÉSENT İSE?</strong><br>
-                        Eğer giriş fiili Présent (Şimdiki zaman) veya Futur (Gelecek zaman) ise (örneğin: Il dit que... veya Il affirmera que...), içerideki zamanlar ASLA değişmez. Sadece kişi zamirleri (jeil) ve iyelik sıfatları (mon son) değişir. Bu, adayları elemek için kurulan en klasik sınav tuzağıdır.</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Passé Composé (Di'li Geçmiş Zaman)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>ai parlé</td><td>ai fini</td><td>ai été</td><td>ai eu</td><td>suis allé(e)</td></tr><tr><td>Tu</td><td>as parlé</td><td>as fini</td><td>as été</td><td>as eu</td><td>es allé(e)</td></tr><tr><td>Il/Elle</td><td>a parlé</td><td>a fini</td><td>a été</td><td>a eu</td><td>est allé(e)</td></tr><tr><td>Nous</td><td>avons parlé</td><td>avons fini</td><td>avons été</td><td>avons eu</td><td>sommes allé(e)s</td></tr><tr><td>Vous</td><td>avez parlé</td><td>avez fini</td><td>avez été</td><td>avez eu</td><td>êtes allé(e)(s)</td></tr><tr><td>Ils/Elles</td><td>ont parlé</td><td>ont fini</td><td>ont été</td><td>ont eu</td><td>sont allé(e)s</td></tr></table>
 
-                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Imparfait (Geçmişin Hikayesi)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>parlais</td><td>finissais</td><td>étais</td><td>avais</td><td>allais</td></tr><tr><td>Tu</td><td>parlais</td><td>finissais</td><td>étais</td><td>avais</td><td>allais</td></tr><tr><td>Il/Elle</td><td>parlait</td><td>finissait</td><td>était</td><td>avait</td><td>allait</td></tr><tr><td>Nous</td><td>parlions</td><td>finissions</td><td>étions</td><td>avions</td><td>allions</td></tr><tr><td>Vous</td><td>parliez</td><td>finissiez</td><td>étiez</td><td>aviez</td><td>alliez</td></tr><tr><td>Ils/Elles</td><td>parlaient</td><td>finissaient</td><td>étaient</td><td>avaient</td><td>allaient</td></tr></table>
 
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">2. EDATLAR (LES PRÉPOSITIONS)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Edatlar (à, de, en, pour, par, avec, sans, sur, sous vb.), isimlerin veya mastar fiillerin önüne gelerek cümlenin diğer öğeleriyle mekansal, zamansal veya mantıksal ilişki kuran, çekimlenmeyen sözcüklerdir. Fransızcada bir fiilin hangi edatı aldığı veya coğrafi yerlerde hangi edatın kullanılacağı tamamen ezbere dayalı bir sistemdir, ancak arkasında belirli mantık kalıpları yatar.</p>
-                        
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">2.1. Coğrafi Yerler, Kıtalar, Ülkeler ve Şehirler</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fransızcada bir ülkeye, şehre veya kıtaya "gitmek" (aller) veya orada "bulunmak" (être, habiter) fiilleriyle kullanılan edatlar, yerin adının cinsiyetine (masculin/féminin) ve tekil/çoğul durumuna göre kesin sınırlarla ayrılmıştır.<br>
-                        • Şehirler, Adalar ve Kasabalar (Les Villes et Les Îles): Cinsiyetleri yoktur. Daima À edatı alırlar.<br>
-                        Örnekler: Je vais à Paris, il habite à Istanbul, nous sommes à Madagascar.<br>
-                        İstisnalar: İsminin başında "Le" veya "Les" artikeli olan şehirlerde daralma (contraction) olur. Le Caire (Kahire) → Je vais au Caire. Le Havre au Havre.<br>
-                        • Kıtalar ve Dişil (Féminin) Ülkeler: Fransızcada sonu "-e" harfi ile biten ülkeler dişildir. Kıtaların da tamamı dişildir. Daima EN edatı alırlar ve ülke isminin önündeki "la" artikeli düşer.<br>
-                        Örnekler: Je vais en France, elle habite en Turquie, nous voyageons en Europe, il est en Asie.<br>
-                        Altın İstisna (Sınavlarda her zaman çıkar): Sonu "-e" ile bittiği halde dişil olmayan, erkil olan 6 ülke vardır. Bunlar "en" almazlar. (Le Mexique, le Cambodge, le Mozambique, le Zimbabwe, le Bélize, le Zaïre). Bunlara giderken "au" kullanılır. → Je vais au Mexique.<br>
-                        • Erkil (Masculin) Ülkeler: Sonu "-e" harfi dışında bir sessiz veya sesli harfle biten ülkeler erkildir. Daima AU (a+le) edatı alırlar.<br>
-                        Örnekler: Je vais au Japon, il vit au Canada, nous partons au Portugal, au Maroc.<br>
-                        Altın İstisna: Erkil olduğu halde ünlü bir harfle (a, e, i, o, u) başlayan ülkeler, iki ünlünün (au+i) yan yana gelmesini önlemek ve telaffuz kolaylığı sağlamak için "en" edatı alırlar. Je vais en Iran, il vit en Irak.<br>
-                        • Çoğul Ülkeler (Les Pays au Pluriel): Adı çoğul olan ülkeler daima AUX (a+les) alırlar.<br>
-                        Örnekler: Je vais aux États-Unis, il habite aux Pays-Bas (Hollanda), elle voyage aux Philippines.<br><br>
-                        <strong>Çok Önemli Ayrım: "Nereye gidiyorum?" vs "Nereden geliyorum?"</strong><br>
-                        Yukarıdaki kurallar (à, en, au, aux) bir yere yönelme (aller) veya orada bulunma (être/habiter) durumlarında geçerlidir. Eğer bir ülkeden/şehirden "geliyorsanız" (venir de), yani bir ayrılma/çıkma söz konusuysa edatlar tamamen değişir:<br>
-                        • Şehirlerden gelirken: Sadece DE/D' (Je viens de Paris, je viens d'Istanbul).<br>
-                        • Dişil ülkelerden gelirken: Sadece DE/D' (Je viens de France, je viens d'Italie).<br>
-                        • Erkil ülkelerden gelirken: Daralma olur, DU (Je viens du Japon, du Canada).<br>
-                        • Çoğul ülkelerden gelirken: Daralma olur, DES (Je viens des États-Unis).</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Plus-que-parfait (Miş'li Geçmiş)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>avais parlé</td><td>avais fini</td><td>avais été</td><td>avais eu</td><td>étais allé(e)</td></tr><tr><td>Tu</td><td>avais parlé</td><td>avais fini</td><td>avais été</td><td>avais eu</td><td>étais allé(e)</td></tr><tr><td>Il/Elle</td><td>avait parlé</td><td>avait fini</td><td>avait été</td><td>avait eu</td><td>était allé(e)</td></tr><tr><td>Nous</td><td>avions parlé</td><td>avions fini</td><td>avions été</td><td>avions eu</td><td>étions allé(e)s</td></tr><tr><td>Vous</td><td>aviez parlé</td><td>aviez fini</td><td>aviez été</td><td>aviez eu</td><td>étiez allé(e)(s)</td></tr><tr><td>Ils/Elles</td><td>avaient parlé</td><td>avaient fini</td><td>avaient été</td><td>avaient eu</td><td>étaient allé(e)s</td></tr></table>
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">2.2. Ulaşım Araçları (Les Moyens de Transport)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">B1 yazılı ve sözlü üretim sınavlarında (seyahat, tatil anlatımı) çok sık kullanılır.<br>
-                        • Kapalı Ulaşım Araçları: İçine binip kapısını kapattığımız, içinde ayakta durabildiğimiz veya kapalı bir kabini olan tüm araçlar EN edatı ile kullanılır.<br>
-                        Örnekler: voyager en avion, aller en voiture, partir en train, se déplacer en bus / en métro.<br>
-                        • Açık Ulaşım Araçları: Üzerine bindiğimiz (straddle), fiziksel olarak açık havada kaldığımız araçlar À edatı alır.<br>
-                        Örnekler: aller à vélo (bisikletle), aller à moto (motosikletle), se promener à cheval (atla), y aller à pied (yürüyerek).</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Passé Simple (Edebi Geçmiş)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>parlai</td><td>finis</td><td>fus</td><td>eus</td><td>allai</td></tr><tr><td>Tu</td><td>parlas</td><td>finis</td><td>fus</td><td>eus</td><td>allas</td></tr><tr><td>Il/Elle</td><td>parla</td><td>finit</td><td>fut</td><td>eut</td><td>alla</td></tr><tr><td>Nous</td><td>parlâmes</td><td>finîmes</td><td>fûmes</td><td>eûmes</td><td>allâmes</td></tr><tr><td>Vous</td><td>parlâtes</td><td>finîtes</td><td>fûtes</td><td>eûtes</td><td>allâtes</td></tr><tr><td>Ils/Elles</td><td>parlèrent</td><td>finirent</td><td>furent</td><td>eurent</td><td>allèrent</td></tr></table>
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">2.3. İnsanlar ve Meslek Grupları İçin Edatlar</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fransızcada bir kişinin evine, ofisine veya bir meslek sahibinin dükkanına/ muayenehanesine gidildiğini belirtmek için ASLA "à" (yönelme edatı) kullanılmaz. Bunun yerine her zaman CHEZ edatı kullanılır.<br>
-                        • Je vais chez le médecin. (Doktora / Doktorun muayenehanesine gidiyorum. "Au médecin" denemez.)<br>
-                        • Nous dînons chez mes parents. (Annemlerde/Babamlarda akşam yemeği yiyoruz.)<br>
-                        • Elle est allée chez le coiffeur. (Kuaföre gitti.)<br>
-                        • Reste chez toi ce soir. (Bu akşam kendi evinde kal.)</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">Futur Simple (Gelecek Zaman)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>parlerai</td><td>finirai</td><td>serai</td><td>aurai</td><td>irai</td></tr><tr><td>Tu</td><td>parleras</td><td>finiras</td><td>seras</td><td>auras</td><td>iras</td></tr><tr><td>Il/Elle</td><td>parlera</td><td>finira</td><td>sera</td><td>aura</td><td>ira</td></tr><tr><td>Nous</td><td>parlerons</td><td>finirons</td><td>serons</td><td>aurons</td><td>irons</td></tr><tr><td>Vous</td><td>parlerez</td><td>finirez</td><td>serez</td><td>aurez</td><td>irez</td></tr><tr><td>Ils/Elles</td><td>parleront</td><td>finiront</td><td>seront</td><td>auront</td><td>iront</td></tr></table>
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">2.4. Par ve Pour Edatlarının İleri Düzey Nüansları</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;"><strong>Par (Tarafından, aracılığıyla, içinden):</strong><br>
-                        • Geçiş/Mekan: Regarder par la fenêtre (Pencereden bakmak), Passer par Paris (Paris'in içinden/üzerinden geçmek).<br>
-                        • Edilgen Yapı (Le Passif): Eylemi yapan kişiyi belirtir. Le livre a été écrit par Victor Hugo. (Kitap V.H. tarafından yazıldı).<br>
-                        • Dağılım/Sıklık: Je fais du sport trois fois par semaine. (Haftada üç kez). 20 euros par personne. (Kişi başı 20 euro).<br><br>
-                        <strong>Pour (İçin, uğruna, yönüne):</strong><br>
-                        • Amaç (But): Kendisinden sonra mastar fiil gelir. Je travaille dur pour réussir. (Başarmak için çok çalışıyorum).<br>
-                        • Varış Noktası (Destination): Partir (yola çıkmak) fiiliyle "doğru, yönüne" anlamı katar. Ils partent pour l'Espagne. (İspanya'ya doğru yola çıkıyorlar).<br>
-                        • Hedef Kitle/Tahsis: Ce cadeau est pour toi. (Bu hediye senin için).</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">SUBJONCTIF - Présent (Dilek Kipi)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>que je</td><td>parle</td><td>finisse</td><td>sois</td><td>aie</td><td>aille</td></tr><tr><td>que tu</td><td>parles</td><td>finisses</td><td>sois</td><td>aies</td><td>ailles</td></tr><tr><td>qu'il/elle</td><td>parle</td><td>finisse</td><td>soit</td><td>ait</td><td>aille</td></tr><tr><td>que nous</td><td>parlions</td><td>finissions</td><td>soyons</td><td>ayons</td><td>allions</td></tr><tr><td>que vous</td><td>parliez</td><td>finissiez</td><td>soyez</td><td>ayez</td><td>alliez</td></tr><tr><td>qu'ils</td><td>parlent</td><td>finissent</td><td>soient</td><td>aient</td><td>aillent</td></tr></table>
 
-                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">CONDITIONNEL - Présent (Şart Kipi)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Je/J'</td><td>parlerais</td><td>finirais</td><td>serais</td><td>aurais</td><td>irais</td></tr><tr><td>Tu</td><td>parlerais</td><td>finirais</td><td>serais</td><td>aurais</td><td>irais</td></tr><tr><td>Il/Elle</td><td>parlerait</td><td>finirait</td><td>serait</td><td>aurait</td><td>irait</td></tr><tr><td>Nous</td><td>parlerions</td><td>finirions</td><td>serions</td><td>aurions</td><td>irions</td></tr><tr><td>Vous</td><td>parleriez</td><td>finiriez</td><td>seriez</td><td>auriez</td><td>iriez</td></tr><tr><td>Ils/Elles</td><td>parleraient</td><td>finiraient</td><td>seraient</td><td>auraient</td><td>iraient</td></tr></table>
 
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">3. BAĞLAÇLAR VE MANTIKSAL BAĞLAYICILAR (LES CONNECTEURS LOGIQUES)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bağlaçlar, cümledeki basit, kopuk fikirleri alıp onları kompleks, akademik ve akıcı bir paragrafa dönüştüren zihinsel köprülerdir (les ponts mentaux). B1 seviyesindeki bir öğrencinin dil yeterliliğini gösteren en önemli kriter, "et, mais, parce que" üçgeninden çıkıp daha sofistike bağlaçlar kullanabilmesidir. Metinlerin uyumu (cohérence) ve akıcılığı (cohésion) tamamen bu yapı taşlarına dayanır.</p>
-                        
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">3.1. Neden Bildiren Bağlaçlar (L'Expression de la Cause)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bir eylemin, olayın veya durumun ortaya çıkış sebebini açıklamak için Fransızcada birbirinden çok farklı bağlamsal nüanslara sahip bağlaçlar vardır:<br>
-                        • Parce que (Çünkü): Neden bildiren en standart bağlaçtır. Genellikle cümlenin ortasında yer alır ve dinleyicinin/okuyucunun bilmediği yeni bir sebebi açıklar. "Pourquoi ?" sorusunun doğrudan yanıtıdır.<br>
-                        Örnek: Il n'est pas venu au travail parce qu'il est très malade.<br>
-                        • Car (Zira, Çünkü): Anlam olarak "parce que" ile tamamen aynıdır ancak çok daha resmidir. Sadece yazılı dilde (makaleler, edebi metinler, formel e-postalar) ve her zaman cümlenin ortasında kullanılır.<br>
-                        Örnek: Le vol a été retardé car une violente tempête a éclaté.<br>
-                        • Comme (Mademki, ...dığı için): Fransızcada yazım kuralı olarak DAİMA cümlenin en başında yer almak zorundadır. Vurguyu asıl nedene değil, o nedenden doğan sonuca çeker. B1 sınavlarında kullanılması şiddetle tavsiye edilir.<br>
-                        Örnek: Comme il pleuvait à verse, nous avons décidé de rester à l'intérieur. (Çok fena yağmur yağdığı için, içeride kalmaya karar verdik.)<br>
-                        • Puisque (Mademki, o halde): Karşımızdaki kişinin de zaten bildiği, göz önünde olan, aşikar veya mantıksal bir sonucu meşrulaştıran bir nedeni sunarken kullanılır.<br>
-                        Örnek: Puisque tu as terminé tes devoirs, tu peux aller jouer. (Madem ödevlerini bitirdin, gidip oynayabilirsin.)<br>
-                        • Grâce à (+): "Sayesinde" anlamına gelir. Sadece isim veya zamirlerden önce gelir, kendisinden sonra asla cümle almaz. Nedenin olumlu, faydalı bir sonuç doğurduğunu belirtir.<br>
-                        Örnek: J'ai trouvé un excellent travail grâce à ses recommandations. (Onun tavsiyeleri sayesinde harika bir iş buldum.)<br>
-                        • À cause de (-/ Nötr): "Yüzünden, nedeniyle" demektir. Sadece isimlerden önce gelir. Nedenin olumsuz veya engelliyici bir sonuç doğurduğunu belirtir.<br>
-                        Örnek: Le match a été annulé à cause de la neige. (Maç kar yüzünden iptal edildi.)</p>
+                        <h3 style="color:var(--accent); font-size: 1.5rem; margin-bottom: 10px;">IMPÉRATIF - Présent (Emir Kipi)</h3>
+                        <table class="verb-table" style="width:100%; margin-bottom: 30px;"><tr><th>Pronom</th><th>Parler</th><th>Finir</th><th>Être</th><th>Avoir</th><th>Aller</th></tr><tr><td>Tu</td><td>parle</td><td>finis</td><td>sois</td><td>aie</td><td>va</td></tr><tr><td>Nous</td><td>parlons</td><td>finissons</td><td>soyons</td><td>ayons</td><td>allons</td></tr><tr><td>Vous</td><td>parlez</td><td>finissez</td><td>soyez</td><td>ayez</td><td>allez</td></tr></table>
+                    </div>`
+            },
+            'Almanca': { quiz: `<div class="module-content-box"><p>Almanca modülü hazırlanıyor...</p></div>`, reading: `<div class="module-content-box"><p>Almanca modülü hazırlanıyor...</p></div>`, grammar: `<div class="module-content-box"><p>Almanca modülü hazırlanıyor...</p></div>`, journal: `<div class="module-content-box"><textarea id="journal-input" class="journal-textarea" placeholder="Heute habe ich..."></textarea><div style="text-align: right;"><button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Kaydet</button></div><h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3><div id="journal-list" class="journal-entries"></div></div>`, verbs: `<div class="module-content-box"><p>Almanca modülü hazırlanıyor...</p></div>` },
+            'İspanyolca': { quiz: `<div class="module-content-box"><p>İspanyolca modülü hazırlanıyor...</p></div>`, reading: `<div class="module-content-box"><p>İspanyolca modülü hazırlanıyor...</p></div>`, grammar: `<div class="module-content-box"><p>İspanyolca modülü hazırlanıyor...</p></div>`, journal: `<div class="module-content-box"><textarea id="journal-input" class="journal-textarea" placeholder="Hoy he..."></textarea><div style="text-align: right;"><button class="btn-primary" style="width: auto;" onclick="saveJournalEntry()">Kaydet</button></div><h3 style="margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Geçmiş Kayıtlar</h3><div id="journal-list" class="journal-entries"></div></div>`, verbs: `<div class="module-content-box"><p>İspanyolca modülü hazırlanıyor...</p></div>` }
+        };
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">3.2. Sonuç Bildiren Bağlaçlar (L'Expression de la Conséquence)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bir nedenin doğurduğu durumu ifade etmek için cümlenin ikinci yarısına eklenirler.<br>
-                        • Donc (Dolayısıyla, bu yüzden, demek ki): Mantıksal bir çıkarım veya kesin bir sonuç bildirir.<br>
-                        Örnek: Je pense, donc je suis. (Düşünüyorum, öyleyse varım). Il n'a pas étudié, donc il a échoué.<br>
-                        • Alors (Öyleyse, o halde): Genelde konuşma dilinde, gündelik olayların ardışıklığını veya pratik sonuçları bağlarken kullanılır.<br>
-                        Örnek: Il n'y avait plus de bus, alors nous avons pris un taxi. (Hiç otobüs kalmamıştı, biz de taksiye bindik.)<br>
-                        • Par conséquent (Sonuç olarak): Ciddi, resmi ve akademik yazışmalarda kullanılır.<br>
-                        Örnek: La production a diminué. Par conséquent, les prix ont augmenté.<br>
-                        • C'est pourquoi / C'est la raison pour laquelle (İşte bu yüzden / Bu nedenle): Yazılı dilde bir paragrafı bağlamak veya önceki cümlede anlatılan detaylı nedeni özetleyip sonuca geçmek için kullanılan en estetik köprülerdir.<br>
-                        Örnek: Il a une grande expérience dans ce domaine, c'est pourquoi nous l'avons engagé.</p>
+        function hideAllViews() {
+            document.getElementById('main-header').classList.add('hidden');
+            document.getElementById('view-languages').classList.add('hidden');
+            document.getElementById('view-modules').classList.add('hidden');
+            document.getElementById('view-flashcards').classList.add('hidden');
+            document.getElementById('view-profile').classList.add('hidden');
+            document.getElementById('view-generic').classList.add('hidden');
+        }
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">3.3. Karşıtlık ve Ödün Bildiren Bağlaçlar (L'Opposition et La Concession)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bu bağlaçlar, iki bağımsız durumun veya beklenmeyen iki zıt sonucun birbirine bağlanmasında kullanılır. B1 gramerinin en teknik kısımlarından biridir.<br>
-                        • Mais (Ama, fakat): Basit bir zıtlık bildirir.<br>
-                        Örnek: Il est très intelligent mais un peu paresseux.<br>
-                        • Cependant / Pourtant / Toutefois (Ancak, yine de, bununla birlikte): "Mais" bağlacının yazılı dildeki çok daha gelişmiş versiyonlarıdır. İki karşıt cümleyi birbirine bağlar, genellikle nokta veya noktalı virgülden sonra kullanılıp kendilerinden sonra virgül alırlar.<br>
-                        Örnek: Il a beaucoup étudié; pourtant, il n'a pas réussi l'examen. (Çok çalıştı; yine de sınavı geçemedi.)<br>
-                        • Bien que + SUBJONCTIF (-e rağmen, sa bile): Bir eylemin, önündeki engele, mantıksal beklentiye rağmen gerçekleştiğini anlatır. Fransızcadaki en zorlayıcı kurallardan biri olarak, kendisinden sonra KESİNLİKLE Subjonctif kipi alan bir fiil gerektirir. Sınavlarda %100 test edilir.<br>
-                        Örnek: Bien qu'il soit (Subjonctif) fatigué, il continue à travailler. (Yorgun olmasına rağmen çalışmaya devam ediyor.)<br>
-                        • Malgré + İSİM (-e rağmen): Anlam olarak "bien que" ile tamamen aynıdır, ancak gramer yapısı farklıdır. Kendisinden sonra ASLA fiil veya cümle (il, elle vb.) almaz, sadece yalın bir isim veya isim tamlaması kabul eder.<br>
-                        Örnek: Malgré sa fatigue, il continue à travailler. (Yorgunluğuna rağmen...)<br><br>
-                        <strong>Karşılaştırmalı Gramer Analizi (La Concession):</strong><br>
-                        1. Bien que la pluie tombe fort, nous sortons. (Bien que + Cümle + Subjonctif fiil)<br>
-                        2. Malgré la pluie forte, nous sortons. (Malgré + Sadece isim grubu)<br>
-                        Sınavlarda adaylar genelde "Malgré qu'il soit malade" gibi bir hata yaparlar. "Malgré que" (bazı edebi istisnalar hariç) kesinlikle yanlıştır. Doğrusu: "Malgré sa maladie" veya "Bien qu'il soit malade"dır.</p>
+        function showProfile() {
+            if(!document.getElementById('view-languages').classList.contains('hidden')) previousView = 'view-languages';
+            else if(!document.getElementById('view-modules').classList.contains('hidden')) previousView = 'view-modules';
+            hideAllViews(); document.getElementById('view-profile').classList.remove('hidden');
+        }
 
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">3.4. Ekleme ve Sıralama Bağlaçları (L'Addition et L'Organisation)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bir makale veya kompozisyon yazarken fikirleri numaralandırmak, metni mantıksal bölümlere ayırmak için kullanılır.<br>
-                        • Giriş yapmak için: D'abord (Öncelikle), Tout d'abord (En başta), En premier lieu (İlk olarak).<br>
-                        • Fikir eklemek için: Ensuite (Daha sonra), Puis (Sonra), De plus (Üstelik, buna ek olarak), Par ailleurs (Öte yandan, ayrıca), En outre (Buna ilaveten - çok resmidir).<br>
-                        • Sonuçlandırmak için: Enfin (Sonunda), Pour conclure (Sonuç olarak), En résumé (Özetle), En fin de compte (Nihayetinde).</p>
+        function closeProfile() {
+            hideAllViews();
+            if(previousView === 'view-languages') { document.getElementById('view-languages').classList.remove('hidden'); document.getElementById('main-header').classList.remove('hidden'); } 
+            else { document.getElementById('view-modules').classList.remove('hidden'); }
+        }
 
-                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
+        function selectLanguage(lang) {
+            currentLanguage = lang; setWordOfTheDay(lang); loadVocabulary();
+            hideAllViews(); document.getElementById('view-modules').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">4. ZAMAN EDATLARI (LES PRÉPOSITIONS DE TEMPS)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Zaman edatları, bir eylemin geçmişte mi, gelecekte mi olduğunu; ne kadar süre devam ettiğini, ne zaman başlayacağını veya tamamlanması için ne kadarlık bir zaman dilimi harcandığını son derece hassas bir gramer matematiğiyle ifade eder. Türkçe düşünen öğrencilerin "pendant, pour, depuis, en" arasında yaşadığı kargaşayı çözmek, Fransızca düşünmenin ilk adımıdır.</p>
-                        
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">4.1. Kapsamlı Analiz ve Derinlemesine Farklar</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bu beş edat, zaman algısının beş farklı boyutunu temsil eder:<br>
-                        • DEPUIS (-den beri / -dir, -dır) [Süregelen Eylem]: Eylemin geçmişte belirli bir noktada (veya belirli bir süre önce) başladığını ve konuşma anında, yani şu anda hala devam etmekte olduğunu vurgular. Eylem bitmemiştir, kesintiye uğramamıştır. Bu yüzden, geçmişte başlamış olmasına rağmen Fransızcada genellikle Présent (Şimdiki zaman) ile çekilmiş cümlelerde yer alır.<br>
-                        Örnek 1 (Tarih/Nokta): J'habite à Paris depuis 2018. (2018'den beri Paris'te yaşıyorum - ve şu an hala orada yaşıyorum).<br>
-                        Örnek 2 (Süre): Je travaille sur ce projet depuis trois mois. (Üç aydır bu proje üzerinde çalışıyorum - ve çalışma devam ediyor).<br><br>
-                        • PENDANT (Boyunca / Süresince) [Kapanmış Süreç]: Eylemin geçmişte başladığını, ne kadar süre devam ettiğini (sürecini) ve tamamen bittiğini, kapandığını belirtir. Başlangıcı ve bitişi kesin olarak geçmişte kalmıştır. Genellikle Passé Composé veya Imparfait ile kullanılır.<br>
-                        Örnek: Il a vécu en Italie pendant cinq ans. (İtalya'da 5 yıl boyunca yaşadı. - Artık yaşamıyor, o dönem tamamen kapandı).<br>
-                        Örnek 2: J'ai étudié pendant toute la nuit. (Bütün gece boyunca ders çalıştım).<br><br>
-                        • EN (İçinde / Harcayarak) [Tamamlanma Süresi]: Bir işin, görevin, fiziksel bir eylemin tamamlanması, bitirilmesi için toplamda ne kadarlık bir zaman harcandığını, o işin ne kadarlık bir zaman dilimi "içine" sığdırıldığını gösterir. "Ne kadar sürede?" (En combien de temps?) sorusuna yanıt verir.<br>
-                        Örnek: Elle a couru le marathon en trois heures. (Maratonu üç saatte [üç saat harcayarak, üç saatin içinde] koştu).<br>
-                        Örnek 2: Je peux finir ce travail en dix minutes. (Bu işi on dakikada bitirebilirim).<br><br>
-                        • DANS (Sonra / Gelecek Nokta) [Gelecekteki Başlangıç]: Şimdiki (konuşma) anından ileriye, geleceğe doğru bir referans noktası atar. Eylemin gelecekte tam olarak ne zaman başlayacağını veya gerçekleşeceğini gösterir. Futur Proche veya Futur Simple ile kullanımı yaygındır.<br>
-                        Örnek: Le train va partir dans quinze minutes. (Tren 15 dakika sonra kalkacak).<br>
-                        Örnek 2: Nous nous marierons dans deux ans. (İki yıl sonra evleneceğiz).<br><br>
-                        • POUR (Süreliğine / Planlanan Gelecek Süresi): Genellikle planlanan eylemlerin gelecekte kapsayacağı tahmini süreyi belirtir. "Partir, aller, venir" gibi gidiş-dönüş veya hareket bildiren fiillerle sıkça kullanılır.<br>
-                        Örnek: Je vais à Londres pour une semaine. (Bir haftalığına [bir hafta kalmak üzere] Londra'ya gidiyorum).<br><br>
-                        • IL Y A (... önce): Konuşma anından geriye dönük olarak zamanı ölçer ve eylemin tam olarak ne kadar süre önce olup bittiğini belirtir. Başında "il y a" (var) olduğu için edat gibi görünmeyebilir ancak zaman referansıdır. Eylem geçmişte tamamlanmış olduğu için daima Passé Composé, Imparfait veya Passé Simple ile kullanılır.<br>
-                        Örnek: L'avion a atterri il y a vingt minutes. (Uçak 20 dakika önce iniş yaptı).<br><br>
-                        <strong>ZAMAN EDATLARINDA USTALIK SINAVI: PENDANT VS EN VS DANS</strong><br>
-                        Aynı cümleyi farklı edatlarla kurduğumuzda ortaya çıkan muazzam anlam farkları:<br>
-                        • Je vais faire mes devoirs pendant une heure. (Ödevlerimi bir saat boyunca [süreklilik] yapacağım - ama bitirip bitirmeyeceğim belli değil.)<br>
-                        • Je vais faire mes devoirs en une heure. (Ödevlerimi bir saatte [bir saat harcayarak] tamamen bitireceğim.)<br>
-                        • Je vais faire mes devoirs dans une heure. (Ödevlerimi yapmaya bir saat sonra [gelecek referans noktası] başlayacağım.)</p>
+        function showLanguages() { hideAllViews(); document.getElementById('view-languages').classList.remove('hidden'); document.getElementById('main-header').classList.remove('hidden'); }
 
-                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
+        function showModules() { hideAllViews(); document.getElementById('view-modules').classList.remove('hidden'); document.getElementById('list-area').classList.add('hidden'); document.getElementById('flashcards-main-area').classList.remove('hidden'); }
 
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">5. LE SUBJONCTIF PRÉSENT ET PASSÉ (DİLEK VE İSTEK KİPİ)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Subjonctif, Fransızcanın duygu, öznellik ve belirsizlik dünyasıdır. Indicatif (Haber Kipleri Présent, Passé Composé, Futur vb.) tamamen kesin, yaşanmış, yaşanmakta olan veya yaşanacak "objektif" gerçeklikleri ifade ederken; Subjonctif henüz gerçekleşmemiş olan, gerçekleşip gerçekleşmeyeceği kesin olmayan arzuları, şüpheleri, korkuları, zorunlulukları veya kişisel duyguları ifade etmek için, "que" (ki) bağlacından sonra gelen yan cümlede fiilin büründüğü zorunlu bir ruh halidir (mode).</p>
-                        
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">5.1. Subjonctif Kullanımını Zorunlu Kılan 4 Temel Durum (Les Déclencheurs)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Fransızcada bir fiili "kafamıza göre" Subjonctif formuna sokamayız. Ana cümlede yer alan giriş fiilinin (verbe principal) taşıdığı anlamsal yük, yan cümlenin Subjonctif olmasını "tetikler". Ayrıca ana cümlenin öznesi ile yan cümlenin öznesinin farklı olması şarttır. (Özneler aynıysa, doğrudan mastar/infinitif fiil kullanılır).<br><br>
-                        • 1. L'Obligation / La Nécessité (Zorunluluk ve Gereklilik): Kişisel veya genel bir mecburiyet dayatıldığında.<br>
-                        Il faut que... (Gerekiyor ki), Il est nécessaire que... (Gereklidir ki), Il est indispensable que... (Zorunludur ki).<br>
-                        Örnek: Il faut que tu finisses ce rapport avant midi. (Bu raporu öğleden önce bitirmen gerekiyor/şart.)<br><br>
-                        • 2. La Volonté / Le Désir / L'Ordre (İstek, Arzu ve Emir): Birinin bir şey yapmasını veya bir şeyin olmasını istediğimizde.<br>
-                        Je veux que... (İstiyorum ki), Je souhaite que... (Dilerim ki), J'exige que... (Talep/ Emrediyorum ki).<br>
-                        Örnek: Mes parents veulent que je fasse des études de médecine. (Annem babam tıp okumamı istiyor.)<br>
-                        *Espoir İstisnası: "Espérer que" (Ummak) duygu/istek bildirse de, "umut edilen şeyin gerçeğe dönüşeceğine duyulan inanç ağır bastığı için kendisinden sonra Indicatif (genelde Futur Simple) alır! (Je n'espère pas... gibi olumsuz olursa Subjonctif alabilir).<br><br>
-                        • 3. Le Sentiment / L'Émotion (Duygu, Değerlendirme ve Korku): Olan biten bir duruma karşı öznel bir reaksiyon gösterildiğinde.<br>
-                        Je suis content/heureux que... (Mutluyum ki), J'ai peur que / Je crains que... (Korkuyorum ki), Je suis triste/désolé que... (Üzgünüm ki), Il est dommage que... (Yazık ki).<br>
-                        Örnek: Je suis ravi que vous soyez là. (Burada olmanızdan dolayı çok mutluyum.)<br><br>
-                        • 4. Le Doute / L'Incertitude / L'Opinion Négative (Şüphe, Belirsizlik ve Olumsuz Fikir): Bir durumun gerçekliğinden şüphe edildiğinde.<br>
-                        Je doute que... (Şüphe ediyorum ki), Il n'est pas sûr que... (Emin değiliz ki), Il est possible/probable que... (Mümkündür/Muhtemeldir ki).<br>
-                        *Penser/Croire Tuzağı: "Je pense que" (Düşünüyorum ki) ve "Je crois que" (İnanıyorum ki) olumlu (affirmative) kullanıldıklarında, konuşana göre "kesin" bir fikir belirttikleri için Indicatif alırlar. Ancak olumsuz (négative) veya soru (interrogative) yapıldıklarında zihne "şüphe" düşer, bu yüzden Subjonctif alırlar.<br>
-                        Je pense qu'il est (Indicatif) malade. (Onun hasta olduğunu düşünüyorum.) → Je ne pense pas qu'il soit (Subjonctif) malade. (Onun hasta olduğunu düşünmüyorum.)</p>
-
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">5.2. Subjonctif Gerektiren Belirli Bağlaçlar (Les Conjonctions)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Bazı bağlaçlar, doğaları gereği anlamlarında bir belirsizlik, amaç veya karşıtlık taşıdıkları için, önlerinde veya arkalarında ne olursa olsun daima Subjonctif ile devam ederler:<br>
-                        • Bien que / Quoique: -e rağmen. (Örn: Bien qu'il pleuve, nous sortons. Yağmur yağmasına rağmen çıkıyoruz.)<br>
-                        • Pour que / Afin que: -sın diye / amacıyla. (Örn: Je t'aide pour que tu réussisses. - Başarman için/Başarasan diye sana yardım ediyorum.)<br>
-                        • Avant que: -den önce. (Eylem henüz gerçekleşmediği, gelecekte belirsiz olduğu için Subjonctif alır.) (Örn: Pars avant qu'il ne soit trop tard. - Çok geç olmadan önce git.)<br>
-                        • À condition que: Şartıyla. (Örn: Je viendrai à condition qu'il ne fasse pas froid.)<br>
-                        • Sans que: -meden, -maksızın. (Örn: Il est parti sans que je le sache.)</p>
-
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">5.3. Subjonctif Présent Çekim Mekanizması ve Kök Bulma Mantığı</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Subjonctif çekimi, Fransızcadaki en rasyonel formüllerden birine dayanır.<br>
-                        1. Fiilin Indicatif Présent (Şimdiki zaman) Ils / Elles (Onlar) çekimine bakılır.<br>
-                        2. Sondaki çoğul eki olan "-ent" kesilip atılır. Kalan gövde (radikal), Subjonctif kökümüzü oluşturur.<br>
-                        3. Bu köke, şahıslara göre şu standart ekler getirilir (Que ile birlikte): -e, -es, -e, -ions, -iez, -ent.<br>
-                        Fark ettiğiniz üzere, Je, Tu, Il/Elle, Ils/Elles için ekler Indicatif Présent ile aynıdır. Nous ve Vous için olan ekler (-ions, -iez) ise Imparfait zamanı ile birebir aynıdır. (Sınavlarda "nous" ve "vous" şahıslarının yazımı genelde Imparfait ile karıştırılır, oysa tamamen aynı yazılırlar).<br><br>
-                        Örnek Çekim (Finir fiili):<br>
-                        1. Présent "Ils" çekimi: Ils finissent.<br>
-                        2. Kök: finiss-<br>
-                        3. Ekler: que je finisse, que tu finisses, qu'il finisse, que nous finissions, que vous finissiez, qu'ils finissent.<br><br>
-                        <strong>Tamamen Düzensiz Kökler (Les Irréguliers):</strong><br>
-                        Mekanizmaya uymayan ve ezberlenmesi zorunlu olan, dilin en çok kullanılan 7 temel fiili vardır:<br>
-                        Être: que je sois, que tu sois, qu'il soit, que nous soyons, que vous soyez, qu'ils soient.<br>
-                        Avoir: que j'aie, que tu aies, qu'il ait, que nous ayons, que vous ayez, qu'ils aient.<br>
-                        Faire: kökü fass- (que je fasse)<br>
-                        Savoir: kökü sach- (que je sache)<br>
-                        Pouvoir: kökü puiss- (que je puisse)<br>
-                        Aller: kökü aill-/all- (que j'aille, que nous allions)<br>
-                        Vouloir: kökü veuill-/voul- (que je veuille, que nous voulions)</p>
-
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">5.4. Le Subjonctif Passé (Geçmiş Zaman Dilek Kipi)</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Eğer Subjonctif gerektiren duygu (mutluluk, korku), istek veya yargı, yan cümledeki olay olup bittikten sonra, yani geçmişte tamamlanmış bir eyleme yönelik dile getiriliyorsa, Subjonctif Passé kullanılır.<br>
-                        Formül: Yardımcı fiilin (Avoir veya Être Passé Composé kurallarına göre seçilir) Subjonctif Présent çekimi + Ana fiilin Participe Passé hali.<br><br>
-                        Je suis ravi que tu viennes à ma fête demain. (Subjonctif Présent)<br>
-                        Yarın partime gelecek olmandan dolayı çok mutluyum. (Duygu şu an, eylem şimdiki veya gelecek zamanda.)<br><br>
-                        Je suis ravi que tu sois venu à ma fête hier. (Subjonctif Passé)<br>
-                        Dün partime gelmiş olmandan dolayı çok mutluyum. (Duygu şu an, eylem dün gerçekleşmiş ve bitmiş.)<br><br>
-                        "Être" yardımcı fiili kullanıldığı için, Participe Passé (venu) ile özne (tu) arasında cinsiyet uyumu gözetilmelidir (eğer 'tu' bir kadınsa 'sois venue' olur).</p>
-
-                        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--border-color);">
-
-                        <h3 style="margin-bottom: 10px; color: var(--accent); font-size: 1.5rem;">6. LE PASSIF (EDİLGEN YAPI)</h3>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Edilgen çatı (La Voix Passive), dikkati "eylemi yapan kişiden" (le sujet actif - fail) alıp "eylemden etkilenen nesneye" (l'objet meful) kaydırmak için kullanılan sözdizimsel bir dönüşümdür. Gazete başlıklarında, tarihi metinlerde, bilimsel makalelerde eylemi yapanın kim olduğu önemsizse, bilinmiyorsa veya özellikle maruz kalan nesne vurgulanmak isteniyorsa tercih edilir. Fransızcada sadece doğrudan nesne alan (COD - Complément d'Objet Direct) geçişli fiiller edilgen yapıya çevrilebilir (örneğin "téléphoner à" fiili dolaylı nesne aldığı için pasif yapılamaz).</p>
-
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">6.1. Dönüşüm Mekanizması ve Accord (Uyum) Matematiği</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Aktif bir cümleyi pasife (edilgene) çevirirken sırasıyla 3 temel mekanik işlem uygulanır:<br>
-                        1. Aktif cümlenin nesnesi (COD) cümlenin başına alınarak yeni özne (Sujet patient) pozisyonuna getirilir.<br>
-                        2. Aktif cümlenin fiili hangi zamandaysa (Présent, Futur, Imparfait, Passé Composé vb.), Être (olmak) yardımcı fiili o zamanda çekilir. Ardından ana eylemi bildiren fiilin her zaman Participe Passé (Geçmiş zaman sıfat-fiili) hali eklenir.<br>
-                        3. Aktif cümlenin eski öznesi (eylemi gerçekte yapan kişi), cümlenin sonuna "par" (tarafından) edatı ile eklenerek "Complément d'agent" (eylemci tamamlayıcı) adını alır. (Eğer eylemi yapan kişi "on, quelqu'un" gibi belirsiz bir zamirse, "par" kısmı tamamen cümleden düşürülür).<br><br>
-                        <strong>Hayati Kural: Edilgen Yapıda Uyum (L'Accord du Participe Passé)</strong><br>
-                        Edilgen yapıda yardımcı fiil her zaman, istisnasız "Être" olduğu için, Participe Passé ile cümlenin başındaki "yeni özne" arasında mutlaka cinsiyet ve sayı uyumu yapılmak zorundadır. Özne dişilse sonuna -e, çoğulsa -s, dişil-çoğulsa -es eklenir. Sınav kağıtlarında en çok çizilen hatalar bu uyumun unutulmasıdır.<br><br>
-                        Actif: L'architecte a construit (Passé Composé) cette maison en 2010.<br>
-                        Mimar bu evi 2010 yılında inşa etti.<br>
-                        Passif: Cette maison a été construite par l'architecte en 2010.<br>
-                        Bu ev 2010 yılında mimar tarafından inşa edildi.<br><br>
-                        Aşama Aşama Analiz:<br>
-                        1. Nesne olan "cette maison" başa geçti.<br>
-                        2. Aktif fiil (a construit) Passé Composé olduğu için, Être fiili Passé Composé'de çekimlendi (a été).<br>
-                        3. Ana fiilin participe passé hali eklendi (construit). Ancak yeni özne "Maison" (dişil, tekil) olduğu için, participe passé'nin sonuna -e harfi eklendi construite.<br>
-                        4. Eski özne "par l'architecte" olarak sona eklendi.</p>
-
-                        <h4 style="margin-bottom: 10px; color: var(--text-main); font-size: 1.2rem;">6.2. Farklı Zamanlarda Edilgen Yapı Dönüşüm Matrisi</h4>
-                        <p style="line-height: 1.8; font-size: 0.95rem; margin-bottom: 15px;">Aşağıdaki tablo, aynı cümlenin zamanlara göre edilgen formda nasıl evrildiğini göstermektedir. Ana kilit nokta, Être fiilinin çekimini o zamana uyarlamaktır.</p>
-                        <div style="overflow-x: auto;">
-                            <table class="verb-table" style="width: 100%;">
-                                <tr><th>Zaman (Temps)</th><th>Aktif Cümle (Actif)</th><th>Pasif Cümle (Passif - Être'in Çekimine Dikkat)</th></tr>
-                                <tr><td>Présent (Şimdiki/Geniş Z.)</td><td>Paul écrit les lettres.</td><td>Les lettres sont écrites par Paul.</td></tr>
-                                <tr><td>Passé Composé (Belirli Geçmiş)</td><td>Paul a écrit les lettres.</td><td>Les lettres ont été écrites par Paul.</td></tr>
-                                <tr><td>L'Imparfait (Geçmişin Hikayesi)</td><td>Paul écrivait les lettres.</td><td>Les lettres étaient écrites par Paul.</td></tr>
-                                <tr><td>Futur Simple (Gelecek Z.)</td><td>Paul écrira les lettres.</td><td>Les lettres seront écrites par Paul.</td></tr>
-                                <tr><td>Plus-que-parfait (Miş'li Geçmiş)</td><td>Paul avait écrit les lettres.</td><td>Les lettres avaient été écrites par
+        function startModule(moduleId) {
+            hideAllViews();
+            if(moduleId === 'flashcards') {
+                document.getElementById('view-flashcards').classList.remove('hidden'); document.getElementById('flashcards-title').innerText = `${currentLanguage} - Kelime Kartları`; showNextCard();
+            } else {
+                document.getElementById('view-generic').classList.remove('hidden');
+                let titles = { 'quiz': 'Çoktan Seçmeli (50 Soru)', 'reading': 'Okuma Pratikleri', 'grammar': 'Grammer', 'journal': 'Mini Günlük', 'verbs': 'Fiil Çekimleri' };
+                document.getElementById('generic-title').innerText = `${currentLanguage} - ${titles[moduleId]}`;
+                if (moduleId === 'quiz' && currentLanguage === 'Fransızca') { document.getElementById('generic-content').innerHTML = generateQuizHtml(); } 
+                else if (moduleId === 'reading' && currentLanguage === 'Fransızca') { document.getElementById('generic-content').innerHTML = generateReadingListHtml(); } 
+                else { document.getElementById('generic-content').innerHTML = moduleData[currentLanguage][moduleId]; }
+                if(moduleId === 'journal') renderJournals();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
